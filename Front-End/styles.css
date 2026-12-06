@@ -1,0 +1,391 @@
+/* ClínicaViva — estilos externos da interface */
+:root {
+  --color-ink: #18313f;
+  --color-muted: #435b68;
+  --color-primary: #06645f;
+  --color-primary-dark: #064d49;
+  --color-soft: #f1f6f7;
+  --color-white: #ffffff;
+  --color-border: #5f7a8a;
+  --color-focus: #8a5a00;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
+  --space-section: 56px;
+  --radius-card: 12px;
+  --content-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.narrow {
+  max-width: 760px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 14px;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.site-header {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.header-content,
+.nav-list,
+.footer-content,
+.callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-medium);
+}
+
+.header-content {
+  min-height: 76px;
+}
+
+.brand {
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--color-primary);
+}
+
+.nav-list {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 10px 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 76px 0;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.hero-content {
+  max-width: var(--content-width);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-small);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dark {
+  color: var(--color-primary-dark);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: var(--space-medium);
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: var(--space-medium);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+h3 {
+  margin-bottom: var(--space-small);
+  font-size: 1.2rem;
+}
+
+.hero-description {
+  max-width: 680px;
+  color: var(--color-white);
+  font-size: 1.1rem;
+}
+
+.notice {
+  max-width: 720px;
+  margin: var(--space-large) 0 0;
+  color: var(--color-white);
+  font-size: 0.95rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-primary {
+  color: var(--color-primary-dark);
+  background: var(--color-white);
+}
+
+.button-primary:hover {
+  background: var(--color-soft);
+}
+
+.button-secondary {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.button-secondary:hover {
+  background: var(--color-primary-dark);
+}
+
+.section {
+  padding: var(--space-section) 0;
+}
+
+.section-soft {
+  background: var(--color-soft);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.info-card {
+  padding: 24px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.info-card p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+.callout {
+  align-items: center;
+}
+
+.callout > div {
+  max-width: 700px;
+}
+
+.site-footer {
+  padding: 28px 0;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.footer-content {
+  align-items: flex-start;
+}
+
+.footer-content p {
+  margin: 0;
+}
+
+.form-intro {
+  max-width: 760px;
+  margin-bottom: var(--space-large);
+}
+
+.form-card {
+  max-width: 760px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-medium);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field-full {
+  grid-column: 1 / -1;
+}
+
+.form-field label,
+.form-field legend {
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font: inherit;
+}
+
+.form-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.form-help,
+.form-note {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.form-actions .button-secondary {
+  border: 0;
+}
+
+.form-actions .button-reset {
+  color: var(--color-primary-dark);
+  background: var(--color-soft);
+  border-color: var(--color-border);
+}
+
+fieldset.form-field {
+  min-width: 0;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+}
+
+@media (max-width: 760px) {
+  .header-content,
+  .callout,
+  .footer-content {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-content {
+    padding: 14px 0;
+  }
+
+  .nav-list {
+    justify-content: flex-start;
+  }
+
+  .hero {
+    padding: 56px 0;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .card-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .form-field-full {
+    grid-column: auto;
+  }
+}
