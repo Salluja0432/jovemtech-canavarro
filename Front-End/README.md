@@ -14,7 +14,7 @@ Abra `index.html` em um navegador. Use o link “Cadastro demonstrativo” para 
 
 ## Relação com o Banco de Dados
 
-A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de%20Dados/README.md). Os campos de paciente correspondem, quando aplicável, aos atributos documentados na tabela `paciente`. O modelo de dados também contempla clínicas, médicos, especialidades, consultas e contratos.
+A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de%20Dados/README.md). Os campos de paciente correspondem aos atributos documentados na tabela `paciente`: CPF, nome, data de nascimento, telefone, e-mail, endereço e sexo. O modelo também contempla clínicas, médicos, especialidades, consultas e contratos.
 
 A página apresenta a estrutura conceitual do sistema, mas não implementa operações sobre o banco. Não há autenticação, integração com Supabase, gravação de cadastros, consulta de disponibilidade ou criação real de agendamentos.
 
@@ -28,6 +28,6 @@ A página apresenta a estrutura conceitual do sistema, mas não implementa opera
 
 ## Limites da demonstração
 
-O formulário não tem backend e não armazena dados. O envio de demonstração usa o comportamento GET do navegador, portanto os valores podem aparecer na barra de endereço. Utilize apenas dados fictícios. O formulário não deve receber informações pessoais ou médicas reais.
+O formulário não tem backend e não armazena dados. O teste do botão usa o comportamento GET do navegador: os valores preenchidos são acrescentados à URL, mas não são enviados a um servidor da aplicação. Utilize somente dados fictícios. O formulário não deve receber informações pessoais ou médicas reais.
 
 Esta interface é uma etapa acadêmica de Front-End; não deve ser apresentada como sistema clínico pronto para uso.
