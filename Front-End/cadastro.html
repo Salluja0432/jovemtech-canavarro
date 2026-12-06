@@ -28,7 +28,7 @@
         <p class="eyebrow eyebrow-dark">Módulo 5 · Formulários HTML</p>
         <h1>Cadastro demonstrativo de paciente</h1>
         <p>Este formulário demonstra campos associados aos dados cadastrais previstos no modelo de Banco de Dados. Os campos obrigatórios utilizam validação nativa do navegador.</p>
-        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. O formulário não possui servidor nem armazenamento. Ao testar o envio, os valores podem aparecer na barra de endereço; use somente dados fictícios.</p>
+        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. O formulário não possui servidor nem armazenamento. Ao testar o envio, o navegador acrescenta os valores à URL; use somente dados fictícios.</p>
       </div>
 
       <form class="form-card" action="#" method="get">
@@ -52,7 +52,7 @@
 
           <div class="form-field">
             <label for="telefone">Telefone *</label>
-            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9()+ -]{8,20}" maxlength="20" required aria-describedby="ajuda-telefone">
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9()+ -]{8,20}" minlength="8" maxlength="20" required aria-describedby="ajuda-telefone">
             <p class="form-help" id="ajuda-telefone">Use de 8 a 20 caracteres: números, espaço, parênteses, + ou -.</p>
           </div>
 
@@ -73,16 +73,6 @@
               <option value="feminino">Feminino</option>
               <option value="masculino">Masculino</option>
               <option value="outro">Outro</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label for="turno">Turno de preferência (exemplo visual)</label>
-            <select id="turno" name="turno">
-              <option value="">Selecione</option>
-              <option value="manha">Manhã</option>
-              <option value="tarde">Tarde</option>
-              <option value="noite">Noite</option>
             </select>
           </div>
 
