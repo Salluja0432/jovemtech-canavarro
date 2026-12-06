@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ClínicaViva: interface demonstrativa para organização de clínicas, médicos e consultas.">
+  <title>ClínicaViva | Organização para clínicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="ClínicaViva, página inicial">Clínica<span>Viva</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#estrutura">Estrutura</a></li>
+          <li><a href="cadastro.html">Cadastro demonstrativo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="container hero-content">
+        <p class="eyebrow">Projeto acadêmico · Front-End Web</p>
+        <h1 id="titulo-principal">Organização para clínicas, médicos e consultas.</h1>
+        <p class="hero-description">Conheça a ClínicaViva, uma interface demonstrativa desenvolvida a partir do projeto de Banco de Dados da squad.</p>
+        <a class="button button-primary" href="cadastro.html">Conhecer o cadastro</a>
+        <p class="notice">Esta versão apresenta a interface. Ela não realiza agendamentos nem envia dados para um servidor.</p>
+      </div>
+    </section>
+
+    <section class="section" id="sobre" aria-labelledby="titulo-sobre">
+      <div class="container narrow">
+        <p class="eyebrow eyebrow-dark">Sobre o projeto</p>
+        <h2 id="titulo-sobre">Uma interface baseada no modelo de dados</h2>
+        <p>A proposta é apresentar, de forma clara, as informações que fazem parte do sistema de agendamento modelado pela squad: clínicas, pacientes, médicos, especialidades, consultas e contratos.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="estrutura" aria-labelledby="titulo-estrutura">
+      <div class="container">
+        <p class="eyebrow eyebrow-dark">Estrutura do sistema</p>
+        <h2 id="titulo-estrutura">Informações organizadas por área</h2>
+        <div class="card-grid">
+          <article class="info-card">
+            <h3>Clínicas</h3>
+            <p>Cadastro das unidades de atendimento que fazem parte do modelo.</p>
+          </article>
+          <article class="info-card">
+            <h3>Pacientes</h3>
+            <p>Dados cadastrais utilizados para identificar cada paciente.</p>
+          </article>
+          <article class="info-card">
+            <h3>Médicos e especialidades</h3>
+            <p>Informações dos profissionais e suas áreas de atuação.</p>
+          </article>
+          <article class="info-card">
+            <h3>Consultas</h3>
+            <p>Registros com clínica, paciente, médico, data, horário e status.</p>
+          </article>
+          <article class="info-card">
+            <h3>Contratos</h3>
+            <p>Registros dos vínculos entre médicos e clínicas ao longo do tempo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="titulo-cadastro">
+      <div class="container callout">
+        <div>
+          <p class="eyebrow eyebrow-dark">Demonstração de formulário</p>
+          <h2 id="titulo-cadastro">Conheça a página de cadastro</h2>
+          <p>O formulário demonstra campos e validações HTML nativas estudadas no módulo. O envio está desativado nesta versão.</p>
+        </div>
+        <a class="button button-secondary" href="cadastro.html">Abrir cadastro</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>ClínicaViva</strong> — Projeto acadêmico da squad JovemTech.</p>
+      <p>Interface demonstrativa. Não substitui um sistema de saúde em produção.</p>
+    </div>
+  </footer>
+</body>
+</html>
