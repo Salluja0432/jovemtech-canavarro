@@ -8,6 +8,7 @@
   --color-white: #ffffff;
   --color-border: #5f7a8a;
   --color-focus: #8a5a00;
+  --color-error: #a32121;
   --space-small: 8px;
   --space-medium: 16px;
   --space-large: 32px;
@@ -34,7 +35,7 @@ a {
 }
 
 a:hover {
-  text-decoration-thickness: 2px;
+  text-decoration: underline;
 }
 
 a:focus-visible,
@@ -130,8 +131,6 @@ textarea:focus-visible {
   color: var(--color-white);
   font-size: 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .eyebrow-dark {
@@ -197,6 +196,11 @@ h3 {
   background: var(--color-soft);
 }
 
+.button-primary:focus-visible,
+.hero .button:focus-visible {
+  outline-color: var(--color-white);
+}
+
 .button-secondary {
   color: var(--color-white);
   background: var(--color-primary);
@@ -260,7 +264,8 @@ h3 {
   margin-bottom: var(--space-large);
 }
 
-.form-card {
+.form-card,
+.error-example {
   max-width: 760px;
   padding: 28px;
   border: 1px solid var(--color-border);
@@ -289,8 +294,7 @@ h3 {
 }
 
 .form-field input,
-.form-field select,
-.form-field textarea {
+.form-field select {
   width: 100%;
   min-height: 46px;
   padding: 10px 12px;
@@ -299,11 +303,6 @@ h3 {
   color: var(--color-ink);
   background: var(--color-white);
   font: inherit;
-}
-
-.form-field textarea {
-  min-height: 110px;
-  resize: vertical;
 }
 
 .form-help,
@@ -327,6 +326,25 @@ h3 {
   color: var(--color-primary-dark);
   background: var(--color-soft);
   border-color: var(--color-border);
+}
+
+.error-example {
+  margin-top: var(--space-large);
+  border-left: 5px solid var(--color-error);
+}
+
+.error-example h2 {
+  font-size: 1.4rem;
+}
+
+.error-example input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+}
+
+.error-message {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 700;
 }
 
 @media (max-width: 760px) {
@@ -368,7 +386,8 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .form-card {
+  .form-card,
+  .error-example {
     padding: 18px;
   }
 
