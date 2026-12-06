@@ -10,24 +10,34 @@ Interface demonstrativa do projeto de Sistema de Agendamento de Clínica, desenv
 
 ## Como visualizar
 
-Abra `index.html` em um navegador. Use o link “Cadastro demonstrativo” para acessar o formulário.
+Mantenha os três arquivos na mesma pasta e abra `index.html` em um navegador. Use o link “Cadastro demonstrativo” para acessar o formulário.
 
 ## Relação com o Banco de Dados
 
-A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de%20Dados/README.md). Os campos de paciente correspondem aos atributos documentados na tabela `paciente`: CPF, nome, data de nascimento, telefone, e-mail, endereço e sexo. O modelo também contempla clínicas, médicos, especialidades, consultas e contratos.
+A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de%20Dados/README.md). Os campos de paciente apresentados no formulário correspondem aos atributos cadastrais documentados na tabela `paciente`: CPF, nome, data de nascimento, telefone, e-mail, endereço e sexo.
 
-A página apresenta a estrutura conceitual do sistema, mas não implementa operações sobre o banco. Não há autenticação, integração com Supabase, gravação de cadastros, consulta de disponibilidade ou criação real de agendamentos.
+O modelo também contempla clínicas, médicos, especialidades, consultas e contratos. A interface apresenta essas áreas conceitualmente, mas não implementa operações sobre o banco. Não há autenticação, integração com Supabase, gravação de cadastros, consulta de disponibilidade ou criação real de agendamentos.
 
-## Acessibilidade e conteúdo estudado
+## Relação com as aulas do Módulo 5
 
-- HTML em português (`lang="pt-BR"`) e estrutura semântica com `header`, `nav`, `main`, `section`, `article` e `footer`.
-- Link para pular ao conteúdo principal e hierarquia de títulos.
-- CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, Grid, Flexbox e media queries.
-- Rótulos associados aos campos, textos de ajuda com `aria-describedby`, tipos de entrada e validações nativas HTML.
-- Destaque de foco visível para navegação por teclado e contraste reforçado nos elementos principais.
+- **Aula 1 — HTML semântico e acessibilidade:** `lang="pt-BR"`, estrutura semântica com `header`, `nav`, `main`, `section`, `article` e `footer`, link para pular ao conteúdo principal e hierarquia de títulos.
+- **Aula 2 — Formulários:** o arquivo `cadastro.html` é a demonstração de formulário de registro de paciente. Possui labels associados, atributos `name`, diferentes tipos de entrada, validação nativa e um exemplo estático de mensagem de erro acessível.
+- **Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, Grid, Flexbox e media queries.
 
-## Limites da demonstração
+## Acessibilidade implementada
 
-O formulário não tem backend e não armazena dados. O teste do botão usa o comportamento GET do navegador: os valores preenchidos são acrescentados à URL, mas não são enviados a um servidor da aplicação. Utilize somente dados fictícios. O formulário não deve receber informações pessoais ou médicas reais.
+- Rótulos associados aos campos e instruções relacionadas por `aria-describedby`.
+- Exemplo didático de campo inválido com `aria-invalid="true"` e mensagem identificada por `aria-describedby`.
+- Destaque de foco visível para links, botões e campos.
+- Contraste reforçado nas combinações principais de texto, fundo, bordas e foco.
+- Layout adaptável por media queries.
+
+A presença desses recursos no código não substitui testes práticos com teclado, leitor de tela, navegador e ferramentas de validação.
+
+## Limites e segurança da demonstração
+
+O formulário utiliza `method="post"` para que os valores não sejam colocados na URL. Entretanto, POST não é uma garantia de segurança ou privacidade. Quando a página é servida por um servidor, a submissão é enviada ao endereço configurado em `action`. Este projeto não possui backend para processar ou armazenar cadastros; por isso, utilize somente dados fictícios e não insira informações pessoais ou médicas reais.
+
+A validação de CPF verifica apenas o formato de 11 dígitos, não os dígitos verificadores. O formulário não implementa validação dinâmica personalizada.
 
 Esta interface é uma etapa acadêmica de Front-End; não deve ser apresentada como sistema clínico pronto para uso.
