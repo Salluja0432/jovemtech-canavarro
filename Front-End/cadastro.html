@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulário demonstrativo de cadastro de paciente da ClínicaViva.">
+  <title>Cadastro demonstrativo | ClínicaViva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="brand" href="index.html" aria-label="ClínicaViva, página inicial">Clínica<span>Viva</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="index.html">Página inicial</a></li>
+          <li><a href="index.html#estrutura">Estrutura</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="section" id="conteudo">
+    <div class="container">
+      <div class="form-intro">
+        <p class="eyebrow eyebrow-dark">Módulo 5 · Formulários HTML</p>
+        <h1>Cadastro demonstrativo de paciente</h1>
+        <p>Este formulário demonstra campos associados aos dados cadastrais previstos no modelo de Banco de Dados. Os campos obrigatórios utilizam validação nativa do navegador.</p>
+        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. Os dados não são enviados nem armazenados. Não informe dados pessoais reais.</p>
+      </div>
+
+      <form class="form-card" action="#" method="get">
+        <div class="form-grid">
+          <div class="form-field form-field-full">
+            <label for="nome">Nome completo *</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" maxlength="150" required aria-describedby="ajuda-nome">
+            <p class="form-help" id="ajuda-nome">Informe de 3 a 150 caracteres.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="cpf">CPF *</label>
+            <input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" pattern="[0-9]{11}" minlength="11" maxlength="11" required aria-describedby="ajuda-cpf">
+            <p class="form-help" id="ajuda-cpf">Digite 11 números, sem pontos ou traços.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="nascimento">Data de nascimento</label>
+            <input type="date" id="nascimento" name="dt_nascimento" autocomplete="bday">
+          </div>
+
+          <div class="form-field">
+            <label for="telefone">Telefone *</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9()+ -]{8,20}" maxlength="20" required aria-describedby="ajuda-telefone">
+            <p class="form-help" id="ajuda-telefone">Use de 8 a 20 caracteres: números, espaço, parênteses, + ou -.</p>
+          </div>
+
+          <div class="form-field">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" maxlength="150">
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="endereco">Endereço</label>
+            <input type="text" id="endereco" name="endereco" autocomplete="street-address" maxlength="255">
+          </div>
+
+          <div class="form-field">
+            <label for="sexo">Sexo (opcional)</label>
+            <select id="sexo" name="sexo">
+              <option value="">Prefiro não informar</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="turno">Turno de preferência (exemplo visual)</label>
+            <select id="turno" name="turno">
+              <option value="">Selecione</option>
+              <option value="manha">Manhã</option>
+              <option value="tarde">Tarde</option>
+              <option value="noite">Noite</option>
+            </select>
+          </div>
+
+          <div class="form-field form-field-full">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea id="observacoes" name="observacoes" maxlength="500" aria-describedby="ajuda-observacoes"></textarea>
+            <p class="form-help" id="ajuda-observacoes">Até 500 caracteres. Não inclua informações médicas reais nesta demonstração.</p>
+          </div>
+        </div>
+
+        <p class="form-note">* Campo obrigatório. A validação é feita pelo navegador; este formulário não possui integração com servidor.</p>
+        <div class="form-actions">
+          <button class="button button-secondary" type="submit">Testar validação (demonstração)</button>
+          <button class="button button-reset" type="reset">Limpar campos</button>
+        </div>
+      </form>
+      <p class="form-note"><a href="index.html">Voltar para a página inicial da ClínicaViva</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p><strong>ClínicaViva</strong> — Projeto acadêmico da squad JovemTech.</p>
+      <p>Não envie dados pessoais reais por este formulário demonstrativo.</p>
+    </div>
+  </footer>
+</body>
+</html>
