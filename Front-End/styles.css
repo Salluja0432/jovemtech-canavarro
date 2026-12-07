@@ -1,4 +1,4 @@
-/* ClínicaViva — estilos externos da interface */
+/* ClínicaViva — estilos externos compartilhados, organizados em mobile-first */
 :root {
   --color-ink: #18313f;
   --color-muted: #435b68;
@@ -81,13 +81,15 @@ textarea:focus-visible {
 .footer-content,
 .callout {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: var(--space-medium);
 }
 
 .header-content {
   min-height: 76px;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 0;
 }
 
 .brand {
@@ -103,7 +105,7 @@ textarea:focus-visible {
 
 .nav-list {
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   padding: 0;
   margin: 0;
   list-style: none;
@@ -117,7 +119,7 @@ textarea:focus-visible {
 }
 
 .hero {
-  padding: 76px 0;
+  padding: 56px 0;
   color: var(--color-white);
   background: var(--color-primary);
 }
@@ -147,13 +149,13 @@ p {
 h1 {
   max-width: 760px;
   margin-bottom: var(--space-medium);
-  font-size: 2.6rem;
+  font-size: 2rem;
   line-height: 1.15;
 }
 
 h2 {
   margin-bottom: var(--space-medium);
-  font-size: 2rem;
+  font-size: 1.65rem;
   line-height: 1.2;
 }
 
@@ -220,7 +222,7 @@ h3 {
 
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-medium);
   margin-top: var(--space-large);
 }
@@ -238,7 +240,8 @@ h3 {
 }
 
 .callout {
-  align-items: center;
+  align-items: flex-start;
+  flex-direction: column;
 }
 
 .callout > div {
@@ -253,6 +256,7 @@ h3 {
 
 .footer-content {
   align-items: flex-start;
+  flex-direction: column;
 }
 
 .footer-content p {
@@ -264,18 +268,31 @@ h3 {
   margin-bottom: var(--space-large);
 }
 
-.form-card,
-.error-example {
+.form-card {
   max-width: 760px;
-  padding: 28px;
+  padding: 18px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-card);
   background: var(--color-white);
 }
 
+.form-fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.form-fieldset legend {
+  width: 100%;
+  margin-bottom: var(--space-medium);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
 .form-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: 1fr;
   gap: var(--space-medium);
 }
 
@@ -338,19 +355,6 @@ h3 {
   border-color: var(--color-border);
 }
 
-.error-example {
-  margin-top: var(--space-large);
-  border-left: 5px solid var(--color-error);
-}
-
-.error-example h2 {
-  font-size: 1.4rem;
-}
-
-.error-example input[aria-invalid="true"] {
-  border: 2px solid var(--color-error);
-}
-
 .form-error {
   margin: 0;
   color: #8a1c1c;
@@ -358,51 +362,55 @@ h3 {
   font-weight: 700;
 }
 
-@media (max-width: 760px) {
-  .header-content,
-  .callout,
-  .footer-content {
-    align-items: flex-start;
-    flex-direction: column;
+.form-error[hidden] {
+  display: none;
+}
+
+/* A partir de 520px, o espaço permite duas colunas nos cartões e formulário. */
+@media (min-width: 520px) {
+  .card-grid,
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .header-content {
-    padding: 14px 0;
-  }
-
-  .nav-list {
-    justify-content: flex-start;
-  }
-
-  .hero {
-    padding: 56px 0;
-  }
-
-  h1 {
-    font-size: 2rem;
-  }
-
-  h2 {
-    font-size: 1.65rem;
-  }
-
-  .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .form-card {
+    padding: 24px;
   }
 }
 
-@media (max-width: 520px) {
-  .card-grid,
-  .form-grid {
-    grid-template-columns: 1fr;
+/* Em telas maiores, a navegação e o destaque passam para uma composição horizontal. */
+@media (min-width: 760px) {
+  .header-content,
+  .footer-content,
+  .callout {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
   }
 
-  .form-card,
-  .error-example {
-    padding: 18px;
+  .header-content {
+    padding: 0;
   }
 
-  .form-field-full {
-    grid-column: auto;
+  .nav-list {
+    justify-content: flex-end;
+  }
+
+  .hero {
+    padding: 76px 0;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
