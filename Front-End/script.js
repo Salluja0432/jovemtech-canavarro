@@ -15,8 +15,8 @@ const mensagensErro = {
   },
   telefone: {
     valueMissing: "Informe um telefone fictício.",
-    tooShort: "O telefone deve ter pelo menos 8 caracteres.",
-    patternMismatch: "Use somente números, espaços, parênteses, + ou - (de 8 a 20 caracteres)."
+    customError: "O telefone deve conter de 8 a 15 números. Confira também se usou apenas números, espaços, parênteses, + ou -.",
+    patternMismatch: "Use somente números, espaços, parênteses, + ou -."
   },
   email: {
     valueMissing: "Informe o e-mail.",
@@ -26,6 +26,15 @@ const mensagensErro = {
 
 function validarCampo(campo) {
   const mensagemErro = document.getElementById("erro-" + campo.id);
+
+  // A formatação pode conter símbolos, mas a quantidade é contada em dígitos.
+  campo.setCustomValidity("");
+  if (campo.id === "telefone" && campo.value.trim() !== "") {
+    const quantidadeDigitos = campo.value.replace(/\D/g, "").length;
+    if (quantidadeDigitos < 8 || quantidadeDigitos > 15) {
+      campo.setCustomValidity("Quantidade de dígitos do telefone inválida.");
+    }
+  }
 
   if (campo.validity.valid) {
     mensagemErro.textContent = "";
