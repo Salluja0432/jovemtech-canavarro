@@ -7,33 +7,81 @@ const mensagemStatus = document.getElementById("mensagem-status");
 const mensagensErro = {
   nome: {
     valueMissing: "Informe o nome completo.",
-    tooShort: "O nome deve ter pelo menos 3 caracteres."
+    tooShort: "Informe nome e sobrenome, com pelo menos 2 letras em cada parte.",
+    customError: "Digite um nome completo válido, com nome e sobrenome."
   },
   cpf: {
-    valueMissing: "Informe o CPF fictício para a demonstração.",
-    patternMismatch: "O CPF deve conter exatamente 11 números, sem pontos ou traços."
+    valueMissing: "Informe um CPF fictício para a demonstração.",
+    patternMismatch: "O CPF deve conter exatamente 11 números, sem pontos ou traços.",
+    customError: "O CPF informado é inválido. Confira os números e os dígitos verificadores."
   },
   telefone: {
     valueMissing: "Informe um telefone fictício.",
-    customError: "O telefone deve conter de 8 a 15 números. Confira também se usou apenas números, espaços, parênteses, + ou -.",
+    customError: "O telefone deve conter de 8 a 15 números e não pode ser formado pelo mesmo número repetido.",
     patternMismatch: "Use somente números, espaços, parênteses, + ou -."
   },
   email: {
     valueMissing: "Informe o e-mail.",
-    typeMismatch: "Digite um endereço de e-mail válido."
+    typeMismatch: "Digite um endereço de e-mail em formato válido.",
+    customError: "O e-mail deve possuir um domínio com extensão, por exemplo, exemplo.com."
   }
 };
+
+function cpfValido(cpf) {
+  if (!/^[0-9]{11}$/.test(cpf) || /^(\d)\1{10}$/.test(cpf)) {
+    return false;
+  }
+
+  const calcularDigito = (base, pesos) => {
+    const soma = base
+      .split("")
+      .reduce((total, numero, indice) => total + Number(numero) * pesos[indice], 0);
+    const resto = soma % 11;
+    return resto < 2 ? 0 : 11 - resto;
+  };
+
+  const primeiro = calcularDigito(cpf.slice(0, 9), [10, 9, 8, 7, 6, 5, 4, 3, 2]);
+  const segundo = calcularDigito(cpf.slice(0, 10), [11, 10, 9, 8, 7, 6, 5, 4, 3, 2]);
+
+  return primeiro === Number(cpf[9]) && segundo === Number(cpf[10]);
+}
+
+function nomeCompletoValido(valor) {
+  const nome = valor.trim().replace(/\s+/g, " ");
+  const partes = nome.split(" ");
+  const formatoPermitido = /^[\p{L}]+(?:[-'][\p{L}]+)*$/u;
+
+  return partes.length >= 2 &&
+    partes.every((parte) => formatoPermitido.test(parte) &&
+      parte.replace(/[-']/g, "").length >= 2);
+}
 
 function validarCampo(campo) {
   const mensagemErro = document.getElementById("erro-" + campo.id);
 
-  // A formatação pode conter símbolos, mas a quantidade é contada em dígitos.
+  // Limpa a validação personalizada anterior antes de reavaliar o campo.
   campo.setCustomValidity("");
+
+  if (campo.id === "nome" && campo.value.trim() !== "" &&
+      !nomeCompletoValido(campo.value)) {
+    campo.setCustomValidity("Nome completo inválido.");
+  }
+
+  if (campo.id === "cpf" && campo.value !== "" && campo.validity.valid &&
+      !cpfValido(campo.value)) {
+    campo.setCustomValidity("CPF inválido.");
+  }
+
   if (campo.id === "telefone" && campo.value.trim() !== "") {
-    const quantidadeDigitos = campo.value.replace(/\D/g, "").length;
-    if (quantidadeDigitos < 8 || quantidadeDigitos > 15) {
-      campo.setCustomValidity("Quantidade de dígitos do telefone inválida.");
+    const digitos = campo.value.replace(/\D/g, "");
+    if (digitos.length < 8 || digitos.length > 15 || /^(\d)\1+$/.test(digitos)) {
+      campo.setCustomValidity("Telefone inválido.");
     }
+  }
+
+  if (campo.id === "email" && campo.value.trim() !== "" &&
+      campo.validity.valid && !/^[^\s@]+@[^\s@]+\.[^\s@.]+$/.test(campo.value)) {
+    campo.setCustomValidity("Domínio de e-mail incompleto.");
   }
 
   if (campo.validity.valid) {
@@ -86,5 +134,5 @@ formulario.addEventListener("submit", (evento) => {
   }
 
   mensagemStatus.textContent =
-    "Demonstração concluída: os campos foram validados. Nenhum dado foi enviado ou salvo.";
+    "Demonstração concluída: os campos passaram pelas verificações locais. Nenhum dado foi enviado ou salvo. A existência do e-mail e a identidade do titular não foram verificadas.";
 });
