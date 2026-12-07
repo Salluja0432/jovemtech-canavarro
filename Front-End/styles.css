@@ -341,9 +341,10 @@ h3 {
   border: 2px solid var(--color-error);
 }
 
-.error-message {
+.form-error {
   margin: 0;
-  color: var(--color-error);
+  color: #8a1c1c;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 
