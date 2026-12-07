@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Formulário demonstrativo de cadastro de paciente da ClínicaViva.">
-  <title>Cadastro demonstrativo | ClínicaViva</title>
+  <meta name="description" content="Informações cadastrais de pacientes da ClínicaViva.">
+  <title>Cadastro de paciente | ClínicaViva</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -25,74 +25,43 @@
   <main class="section" id="conteudo">
     <div class="container">
       <div class="form-intro">
-        <p class="eyebrow eyebrow-dark">MÓDULO 5 · FORMULÁRIOS HTML</p>
-        <h1>Cadastro demonstrativo de paciente</h1>
-        <p>Este formulário demonstra campos associados aos dados cadastrais previstos no modelo de Banco de Dados. Os campos obrigatórios utilizam validação nativa do navegador.</p>
-        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. O formulário usa POST, como apresentado na Aula 2, mas não há aplicação de servidor nem armazenamento de cadastros. Ao preencher os campos corretamente e enviar, o navegador pode recarregar a página porque não existe um servidor para processar o cadastro. Use somente dados fictícios.</p>
+        <p class="eyebrow eyebrow-dark">ÁREA DO PACIENTE</p>
+        <h1>Cadastro de paciente</h1>
+        <p>Preencha os campos abaixo para visualizar as informações normalmente solicitadas no cadastro.</p>
+        <p class="form-note"><strong>Cadastro online indisponível:</strong> esta página está em modo de visualização e não recebe nem armazena informações. Não informe dados pessoais reais.</p>
       </div>
 
-      <form class="form-card" action="#" method="post">
+      <form class="form-card" action="#" method="get">
         <div class="form-grid">
           <div class="form-field form-field-full">
-            <label for="nome">Nome completo *</label>
-            <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" maxlength="150" required aria-describedby="ajuda-nome">
-            <p class="form-help" id="ajuda-nome">Informe de 3 a 150 caracteres.</p>
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" maxlength="150" aria-describedby="ajuda-nome">
+            <p class="form-help" id="ajuda-nome">Nome completo do paciente.</p>
           </div>
 
           <div class="form-field">
-            <label for="cpf">CPF *</label>
-            <input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" pattern="[0-9]{11}" minlength="11" maxlength="11" required aria-describedby="ajuda-cpf">
-            <p class="form-help" id="ajuda-cpf">Digite 11 números, sem pontos ou traços. A validação não verifica os dígitos verificadores do CPF.</p>
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" inputmode="numeric" autocomplete="off" pattern="[0-9]{11}" minlength="11" maxlength="11" aria-describedby="ajuda-cpf">
+            <p class="form-help" id="ajuda-cpf">11 números, sem pontos ou traços.</p>
           </div>
 
           <div class="form-field">
-            <label for="nascimento">Data de nascimento</label>
-            <input type="date" id="nascimento" name="dt_nascimento" autocomplete="bday">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9()+ -]{8,20}" minlength="8" maxlength="20">
           </div>
 
-          <div class="form-field">
-            <label for="telefone">Telefone *</label>
-            <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9()+ -]{8,20}" minlength="8" maxlength="20" required aria-describedby="ajuda-telefone">
-            <p class="form-help" id="ajuda-telefone">Use de 8 a 20 caracteres: números, espaço, parênteses, + ou -.</p>
-          </div>
-
-          <div class="form-field">
+          <div class="form-field form-field-full">
             <label for="email">E-mail</label>
             <input type="email" id="email" name="email" autocomplete="email" maxlength="150">
           </div>
-
-          <div class="form-field form-field-full">
-            <label for="endereco">Endereço</label>
-            <input type="text" id="endereco" name="endereco" autocomplete="street-address" maxlength="255">
-          </div>
-
-          <div class="form-field">
-            <label for="sexo">Sexo (opcional)</label>
-            <select id="sexo" name="sexo">
-              <option value="">Prefiro não informar</option>
-              <option value="feminino">Feminino</option>
-              <option value="masculino">Masculino</option>
-              <option value="outro">Outro</option>
-            </select>
-          </div>
         </div>
 
-        <p class="form-note">* Campo obrigatório. A validação nativa é feita pelo navegador. O envio demonstrativo não salva cadastro; sem um servidor para receber os dados, a página pode ser recarregada após o envio válido. Use somente dados fictícios.</p>
+        <p class="form-note">O cadastro online ainda não está disponível. Os campos desta página não enviam informações à ClínicaViva.</p>
         <div class="form-actions">
-          <button class="button button-secondary" type="submit">Testar validação (demonstração)</button>
-          <button class="button button-reset" type="reset">Limpar campos</button>
+          <button class="button button-secondary" type="button" disabled>Cadastro indisponível</button>
+          <a class="button button-reset" href="index.html">Voltar</a>
         </div>
       </form>
-
-      <section class="error-example" aria-labelledby="titulo-exemplo-erro">
-        <h2 id="titulo-exemplo-erro">Exemplo de erro para demonstração</h2>
-        <p>Este exemplo estático demonstra como relacionar um campo inválido à sua mensagem. Ele não faz parte do formulário de cadastro acima e não executa validação dinâmica.</p>
-        <div class="form-field">
-          <label for="cpf-exemplo">CPF (exemplo inválido)</label>
-          <input type="text" id="cpf-exemplo" value="123" readonly aria-invalid="true" aria-describedby="erro-cpf-exemplo">
-          <p class="form-error" id="erro-cpf-exemplo">Informe os 11 números do CPF, sem pontos ou traços.</p>
-        </div>
-      </section>
 
       <p class="form-note"><a href="index.html">Voltar para a página inicial da ClínicaViva</a></p>
     </div>
@@ -100,8 +69,8 @@
 
   <footer class="site-footer">
     <div class="container footer-content">
-      <p><strong>ClínicaViva</strong> — Projeto acadêmico da squad JovemTech.</p>
-      <p>Não envie dados pessoais reais por este formulário demonstrativo.</p>
+      <p><strong>ClínicaViva</strong> — Organização para clínicas, médicos e consultas.</p>
+      <p>Cadastro online indisponível no momento.</p>
     </div>
   </footer>
 </body>
