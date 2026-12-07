@@ -72,7 +72,8 @@ function validarCampo(campo) {
     campo.setCustomValidity("CPF inválido.");
   }
 
-  if (campo.id === "telefone" && campo.value.trim() !== "") {
+  if (campo.id === "telefone" && campo.value.trim() !== "" &&
+      /^[0-9()+ -]+$/.test(campo.value)) {
     const digitos = campo.value.replace(/\D/g, "");
     if (digitos.length < 8 || digitos.length > 15 || /^(\d)\1+$/.test(digitos)) {
       campo.setCustomValidity("Telefone inválido.");
