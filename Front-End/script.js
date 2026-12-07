@@ -1,5 +1,5 @@
 // ClínicaViva — validação demonstrativa do formulário
-// Este código valida os campos no navegador; não envia nem armazena dados.
+// A validação ocorre no navegador; nenhum dado é enviado ou armazenado.
 
 const formulario = document.getElementById("form-cadastro");
 const mensagemStatus = document.getElementById("mensagem-status");
@@ -9,6 +9,9 @@ const mensagensErro = {
     valueMissing: "Informe o nome completo.",
     tooShort: "Informe nome e sobrenome, com pelo menos 2 letras em cada parte.",
     customError: "Digite um nome completo válido, com nome e sobrenome."
+  },
+  nascimento: {
+    valueMissing: "Informe a data de nascimento."
   },
   cpf: {
     valueMissing: "Informe um CPF fictício para a demonstração.",
@@ -99,6 +102,14 @@ function validarCampo(campo) {
   campo.setAttribute("aria-invalid", "true");
   return false;
 }
+
+// O evento invalid não borbulha: a captura permite atualizar os erros acessíveis
+// quando a validação nativa do navegador impede o envio do formulário.
+formulario.addEventListener("invalid", (evento) => {
+  if (evento.target.matches("input")) {
+    validarCampo(evento.target);
+  }
+}, true);
 
 formulario.addEventListener("focusout", (evento) => {
   if (evento.target.matches("input")) {
