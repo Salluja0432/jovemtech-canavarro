@@ -305,6 +305,16 @@ h3 {
   font: inherit;
 }
 
+.form-field input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+}
+
+.form-status {
+  margin: var(--space-medium) 0 0;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
 .form-help,
 .form-note {
   color: var(--color-muted);
