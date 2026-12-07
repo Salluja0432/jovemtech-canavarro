@@ -11,7 +11,7 @@ Interface demonstrativa do projeto de Sistema de Agendamento de Clínica, desenv
 
 ## Como visualizar
 
-Mantenha os quatro arquivos na mesma pasta e abra `index.html` em um navegador. Use o link “Cadastro” para acessar o formulário. O JavaScript é carregado por `cadastro.html` com o atributo `defer`.
+Os arquivos da interface ficam na pasta `Front-End/`. Abra `Front-End/index.html` em um navegador e use o link “Cadastro” para acessar o formulário. O JavaScript é carregado por `Front-End/cadastro.html` com o atributo `defer`.
 
 ## Relação com o Banco de Dados
 
