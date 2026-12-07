@@ -28,7 +28,7 @@
         <p class="eyebrow eyebrow-dark">MÓDULO 5 · FORMULÁRIOS HTML</p>
         <h1>Cadastro demonstrativo de paciente</h1>
         <p>Este formulário demonstra campos associados aos dados cadastrais previstos no modelo de Banco de Dados. Os campos obrigatórios utilizam validação nativa do navegador.</p>
-        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. Não há aplicação de servidor nem armazenamento de cadastros. O método POST evita colocar os valores na URL, mas não é, por si só, uma garantia de segurança ou privacidade. Se a página for hospedada, a requisição será enviada ao endereço configurado. Use somente dados fictícios.</p>
+        <p class="form-note"><strong>Atenção:</strong> demonstração acadêmica. O formulário usa POST, como apresentado na Aula 2, mas não há aplicação de servidor nem armazenamento de cadastros. Ao preencher os campos corretamente e enviar, o navegador pode recarregar a página porque não existe um servidor para processar o cadastro. Use somente dados fictícios.</p>
       </div>
 
       <form class="form-card" action="#" method="post">
@@ -77,7 +77,7 @@
           </div>
         </div>
 
-        <p class="form-note">* Campo obrigatório. A validação é feita pelo navegador; este formulário não possui processamento de cadastro. Ao testar, use somente dados fictícios.</p>
+        <p class="form-note">* Campo obrigatório. A validação nativa é feita pelo navegador. O envio demonstrativo não salva cadastro; sem um servidor para receber os dados, a página pode ser recarregada após o envio válido. Use somente dados fictícios.</p>
         <div class="form-actions">
           <button class="button button-secondary" type="submit">Testar validação (demonstração)</button>
           <button class="button button-reset" type="reset">Limpar campos</button>
@@ -85,12 +85,12 @@
       </form>
 
       <section class="error-example" aria-labelledby="titulo-exemplo-erro">
-        <h2 id="titulo-exemplo-erro">Exemplo didático: campo com erro</h2>
+        <h2 id="titulo-exemplo-erro">Exemplo de erro para demonstração</h2>
         <p>Este exemplo estático demonstra como relacionar um campo inválido à sua mensagem. Ele não faz parte do formulário de cadastro acima e não executa validação dinâmica.</p>
         <div class="form-field">
           <label for="cpf-exemplo">CPF (exemplo inválido)</label>
           <input type="text" id="cpf-exemplo" value="123" readonly aria-invalid="true" aria-describedby="erro-cpf-exemplo">
-          <p class="error-message" id="erro-cpf-exemplo" role="alert">Erro: informe os 11 números do CPF, sem pontos ou traços.</p>
+          <p class="form-error" id="erro-cpf-exemplo">Informe os 11 números do CPF, sem pontos ou traços.</p>
         </div>
       </section>
 
