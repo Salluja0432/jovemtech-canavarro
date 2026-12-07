@@ -11,7 +11,7 @@ Interface demonstrativa do projeto de Sistema de Agendamento de Clínica, desenv
 
 ## Como visualizar
 
-Mantenha os quatro arquivos na mesma pasta e abra `index.html` em um navegador. Use o link “Cadastro” para acessar o formulário. O JavaScript é carregado por `cadastro.html` com o atributo `defer`.
+Mantenha os arquivos na mesma pasta e abra `index.html` em um navegador. Use o link “Cadastro” para acessar o formulário. O JavaScript é carregado por `cadastro.html` com o atributo `defer`.
 
 ## Relação com o Banco de Dados
 
@@ -19,18 +19,23 @@ A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de
 
 O modelo também contempla clínicas, médicos, especialidades, consultas e contratos. A interface apresenta essas áreas conceitualmente, mas não implementa operações sobre o banco. Não há autenticação, integração com Supabase, gravação de cadastros, consulta de disponibilidade ou criação real de agendamentos.
 
-## Relação com as aulas do Módulo 5
+## Relação com as aulas
 
-- **Aula 1 — HTML semântico e acessibilidade:** `lang="pt-BR"`, estrutura semântica, link para pular ao conteúdo principal e hierarquia de títulos.
-- **Aula 2 — Formulários:** labels associados, atributos `name`, tipos de entrada, `required`, `minlength`, `maxlength`, `pattern` e mensagens de orientação.
-- **Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, Grid, Flexbox e media queries.
+- **Módulo 5, Aula 1 — HTML semântico e acessibilidade:** `lang="pt-BR"`, estrutura semântica, link para pular ao conteúdo principal e hierarquia de títulos.
+- **Módulo 5, Aula 2 — Formulários:** labels associados, tipos de entrada, `required`, `minlength`, `maxlength`, `pattern` e mensagens de orientação.
+- **Módulo 5, Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, Grid, Flexbox e media queries.
 - **JavaScript:** arquivo externo `script.js` com funções, condições, seleção de elementos do HTML e eventos para validar os campos e apresentar mensagens.
 
 ## Como funciona a validação
 
-O navegador verifica os atributos de validação do HTML. O JavaScript consulta essas condições, mostra uma mensagem junto ao campo inválido, atualiza `aria-invalid` e direciona o foco para o primeiro campo com erro. Quando os campos estão válidos, apresenta uma confirmação demonstrativa.
+A validação é demonstrativa e ocorre no navegador:
 
-O CPF é verificado apenas pelo formato de 11 dígitos; os dígitos verificadores não são calculados. A validação não comprova a existência ou a identidade de uma pessoa.
+- **Nome:** exige pelo menos duas partes (nome e sobrenome), com letras em cada parte; aceita acentos, hífen e apóstrofo.
+- **CPF:** exige 11 dígitos, rejeita sequências com todos os números iguais e calcula os dois dígitos verificadores. Isso verifica a consistência matemática, não a existência do documento nem a identidade do titular.
+- **Telefone:** aceita de 8 a 15 dígitos, com espaços, parênteses, + ou - para formatação, e rejeita telefone composto pelo mesmo dígito repetido.
+- **E-mail:** verifica o formato e exige domínio com extensão. Não confirma se a caixa postal existe ou se pertence ao usuário.
+
+O JavaScript mostra uma mensagem junto ao campo inválido, atualiza `aria-invalid` e direciona o foco para o primeiro campo com erro. Quando os campos passam pelas verificações locais, apresenta uma confirmação demonstrativa.
 
 ## Limites e segurança da demonstração
 
