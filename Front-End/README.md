@@ -23,7 +23,7 @@ O modelo também contempla clínicas, médicos, especialidades, consultas e cont
 
 - **Módulo 5, Aula 1 — HTML semântico e acessibilidade:** `lang="pt-BR"`, estrutura semântica, link para pular ao conteúdo principal, hierarquia de títulos, associação entre rótulos e campos e mensagens acessíveis.
 - **Módulo 5, Aula 2 — Formulários:** cinco campos com `label` e `name`, diferentes tipos de entrada, atributos de validação nativa (`required`, `minlength`, `maxlength`, `pattern` e `type`) e mensagens de erro associadas aos campos.
-- **Módulo 5, Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, Grid, Flexbox e media queries.
+- **Módulo 5, Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, organização de classes com convenção BEM, Grid, Flexbox e media queries.
 - **Módulo 5, Aula 4 — Layout responsivo:** abordagem mobile-first, composição com Flexbox e Grid e expansão do layout por breakpoints.
 - **JavaScript:** arquivo externo `script.js` com funções, condições, seleção de elementos do HTML e eventos para validar os campos e apresentar mensagens.
 
