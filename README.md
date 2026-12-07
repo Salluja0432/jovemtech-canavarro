@@ -32,7 +32,7 @@ O modelo também contempla clínicas, médicos, especialidades, consultas e cont
 A validação é demonstrativa e ocorre no navegador. O formulário mantém a validação nativa do HTML ativa e complementa as verificações com JavaScript:
 
 - **Nome:** exige pelo menos duas partes (nome e sobrenome), com letras em cada parte; aceita acentos, hífen e apóstrofo.
-- **Data de nascimento:** campo obrigatório com seletor de data do navegador.
+- **Data de nascimento:** campo obrigatório com seletor de data do navegador; datas futuras são rejeitadas pela validação JavaScript.
 - **CPF:** exige 11 dígitos, rejeita sequências com todos os números iguais e calcula os dois dígitos verificadores. Isso verifica a consistência matemática, não a existência do documento nem a identidade do titular.
 - **Telefone:** aceita de 8 a 15 dígitos, com espaços, parênteses, + ou - para formatação, e rejeita telefone composto pelo mesmo dígito repetido.
 - **E-mail:** verifica o formato e exige domínio com extensão. Não confirma se a caixa postal existe ou se pertence ao usuário.
