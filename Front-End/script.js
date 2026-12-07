@@ -11,7 +11,8 @@ const mensagensErro = {
     customError: "Digite um nome completo válido, com nome e sobrenome."
   },
   nascimento: {
-    valueMissing: "Informe a data de nascimento."
+    valueMissing: "Informe a data de nascimento.",
+    customError: "A data de nascimento não pode estar no futuro."
   },
   cpf: {
     valueMissing: "Informe um CPF fictício para a demonstração.",
@@ -59,11 +60,27 @@ function nomeCompletoValido(valor) {
       parte.replace(/[-']/g, "").length >= 2);
 }
 
+function dataLocalISO(data = new Date()) {
+  const ano = data.getFullYear();
+  const mes = String(data.getMonth() + 1).padStart(2, "0");
+  const dia = String(data.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+// Impede datas futuras usando a data local do navegador.
+const campoNascimento = document.getElementById("nascimento");
+const hoje = dataLocalISO();
+campoNascimento.max = hoje;
+
 function validarCampo(campo) {
   const mensagemErro = document.getElementById("erro-" + campo.id);
 
   // Limpa a validação personalizada anterior antes de reavaliar o campo.
   campo.setCustomValidity("");
+
+  if (campo.id === "nascimento" && campo.value !== "" && campo.value > hoje) {
+    campo.setCustomValidity("A data de nascimento não pode estar no futuro.");
+  }
 
   if (campo.id === "nome" && campo.value.trim() !== "" &&
       !nomeCompletoValido(campo.value)) {
