@@ -45,6 +45,6 @@ O CSS começa pelo layout de uma coluna para telas pequenas e amplia a composiç
 
 ## Limites e segurança da demonstração
 
-O formulário usa `method="post"`, mas o evento de envio válido é interceptado por JavaScript com `preventDefault()`. Portanto, nada é enviado a um servidor e nenhum cadastro é armazenado. Utilize somente dados fictícios. Esta interface é uma etapa acadêmica de Front-End e não deve ser apresentada como sistema clínico pronto para uso.
+Com JavaScript habilitado, o evento de envio válido é interceptado por `preventDefault()`, então a demonstração não envia nem armazena cadastros. O formulário não possui backend. Se o JavaScript estiver desabilitado ou falhar, não use dados reais: o navegador poderá tentar enviar o formulário pela configuração HTML. Utilize exclusivamente dados fictícios. Esta interface é uma etapa acadêmica de Front-End e não deve ser apresentada como sistema clínico pronto para uso.
 
 A presença desses recursos no código não substitui testes práticos com teclado, leitor de tela, navegador e ferramentas de validação. O comportamento visual em diferentes larguras ainda precisa ser conferido em navegador.
