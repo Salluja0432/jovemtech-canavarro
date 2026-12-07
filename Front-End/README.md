@@ -36,7 +36,7 @@ A presença desses recursos no código não substitui testes práticos com tecla
 
 ## Limites e segurança da demonstração
 
-O formulário utiliza `method="post"` para que os valores não sejam colocados na URL. Entretanto, POST não é uma garantia de segurança ou privacidade. Quando a página é servida por um servidor, a submissão é enviada ao endereço configurado em `action`. Este projeto não possui backend para processar ou armazenar cadastros; por isso, utilize somente dados fictícios e não insira informações pessoais ou médicas reais.
+O formulário utiliza `method="post"`, conforme a Aula 2, que orienta o uso de POST para que dados de pacientes não apareçam na URL. Esta demonstração não possui aplicação de servidor nem armazenamento de cadastros. Ao enviar dados válidos, o navegador pode recarregar a página porque não há um servidor para processar a submissão; isso não significa que um cadastro foi salvo. Utilize somente dados fictícios.
 
 A validação de CPF verifica apenas o formato de 11 dígitos, não os dígitos verificadores. O formulário não implementa validação dinâmica personalizada.
 
