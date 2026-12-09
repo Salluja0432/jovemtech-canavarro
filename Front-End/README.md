@@ -1,80 +1,47 @@
 # Front-End — ClínicaViva
 
-Interface demonstrativa do projeto de Sistema de Agendamento de Clínica, desenvolvida para o Módulo 5 — Front-End Web.
+Interface web do sistema acadêmico ClínicaViva, desenvolvida para o curso Jovem Tech.
 
-## Arquivos
+## Páginas
 
-- `index.html` — página inicial/apresentação da ClínicaViva.
-- `cadastro.html` — formulário demonstrativo de cadastro de paciente.
-- `styles.css` — estilos externos compartilhados pelas páginas.
-- `script.js` — validação demonstrativa dos campos do formulário.
+- `index.html` — apresentação pública da ClínicaViva.
+- `cadastro.html` — exercício de formulário e validação local; não envia nem armazena dados.
+- `login.html` — entrada da equipe via Supabase Auth.
+- `painel.html` — cadastro de pacientes, agendamento e consulta de registros.
+- `admin.html` — gestão de clínicas, médicos, especialidades e associações médico-especialidade.
+- `styles.css` — estilos compartilhados.
+- `script.js` — validação do formulário demonstrativo.
+- `supabase.js` — cliente público do Supabase e verificação do perfil da sessão.
+- `login.js`, `painel.js`, `admin.js` — lógica das respectivas áreas.
 
-## Como visualizar
+## Acesso e permissões
 
-Mantenha os quatro arquivos na mesma pasta e abra `index.html` em um navegador. Use o link “Cadastro” para acessar o formulário. O JavaScript é carregado por `cadastro.html` com o atributo `defer`.
+O login aceita usuários com `app_metadata.role` igual a `admin` ou `recepcao`. O perfil não é obtido de `user_metadata`, pois esses dados podem ser alterados pelo próprio usuário.
 
-## Relação com o Banco de Dados
+- **admin:** pode acessar a área administrativa e executar operações autorizadas pelas políticas RLS.
+- **recepcao:** pode usar o painel de pacientes e consultas, mas não pode acessar a administração estrutural.
 
-A interface foi baseada no modelo existente em [../Banco de Dados](../Banco%20de%20Dados/README.md). Os campos de paciente apresentados no formulário correspondem a atributos cadastrais documentados na tabela `paciente`.
+A área administrativa permite cadastrar, editar, consultar e excluir clínicas, médicos e especialidades, além de associar/desassociar médicos e especialidades. O banco bloqueia exclusões que violem vínculos existentes.
 
-O modelo também contempla clínicas, médicos, especialidades, consultas e contratos. A interface apresenta essas áreas conceitualmente, mas não implementa operações sobre o banco. Não há autenticação, integração com Supabase, gravação de cadastros, consulta de disponibilidade ou criação real de agendamentos.
+A criação de usuários e a alteração de cargos não são disponibilizadas como cadastro público. A Edge Function de gerenciamento de cargos exige JWT de um administrador autenticado. Não coloque chaves secretas ou de serviço em arquivos desta pasta.
+
+## Conexão
+
+O arquivo `supabase.js` contém a URL do projeto e a publishable key, apropriada para uso no navegador. O controle de acesso depende conjuntamente do Supabase Auth, do claim `app_metadata.role`, dos grants e das políticas RLS no banco.
 
 ## Relação com as aulas
 
-- **Módulo 5, Aula 1 — HTML semântico e acessibilidade:** `lang="pt-BR"`, estrutura semântica, link para pular ao conteúdo principal, hierarquia de títulos, associação entre rótulos e campos e mensagens acessíveis.
-- **Módulo 5, Aula 2 — Formulários:** cinco campos com `label` e `name`, diferentes tipos de entrada, atributos de validação nativa (`required`, `minlength`, `maxlength`, `pattern` e `type`) e mensagens de erro associadas aos campos.
-- **Módulo 5, Aula 3 — CSS:** CSS externo, variáveis em `:root`, Box Model com `box-sizing: border-box`, organização de classes com convenção BEM, Grid, Flexbox e media queries.
-- **Módulo 5, Aula 4 — Layout responsivo:** abordagem mobile-first, composição com Flexbox e Grid e expansão do layout por breakpoints.
-- **JavaScript:** arquivo externo `script.js` com funções, condições, seleção de elementos do HTML e eventos para validar os campos e apresentar mensagens.
+- **HTML semântico e acessibilidade:** idioma `pt-BR`, landmarks, hierarquia de títulos, link para pular ao conteúdo principal, rótulos associados aos campos e mensagens de status.
+- **Formulários:** tipos de entrada e validação nativa por atributos HTML, complementada por JavaScript quando aplicável.
+- **CSS:** folha externa, variáveis, Box Model, Flexbox, Grid e media queries mobile-first.
+- **JavaScript:** módulos externos, funções, condições, manipulação do DOM, eventos e integração com serviço externo.
 
-## Como funciona a validação
+## Segurança e limites
 
-A validação é demonstrativa e ocorre no navegador. O formulário mantém a validação nativa do HTML ativa e complementa as verificações com JavaScript:
+Esta aplicação é acadêmica e deve utilizar exclusivamente dados fictícios. Não insira dados reais de pacientes, documentos, contatos ou informações clínicas. O projeto não é certificado para uso em produção.
 
-- **Nome:** exige pelo menos duas partes (nome e sobrenome), com letras em cada parte; aceita acentos, hífen e apóstrofo.
-- **Data de nascimento:** campo obrigatório com seletor de data do navegador; datas futuras são rejeitadas pela validação JavaScript.
-- **CPF:** exige 11 dígitos, rejeita sequências com todos os números iguais e calcula os dois dígitos verificadores. Isso verifica a consistência matemática, não a existência do documento nem a identidade do titular.
-- **Telefone:** aceita de 8 a 15 dígitos, com espaços, parênteses, + ou - para formatação, e rejeita telefone composto pelo mesmo dígito repetido.
-- **E-mail:** verifica o formato e exige domínio com extensão. Não confirma se a caixa postal existe ou se pertence ao usuário.
+O formulário `cadastro.html` é independente do backend e serve apenas como demonstração local. O painel interno é que utiliza Supabase Auth e o banco.
 
-O JavaScript apresenta mensagens junto aos campos inválidos, atualiza `aria-invalid` e direciona o foco para o primeiro campo inválido quando a validação personalizada é executada. As mensagens são associadas aos respectivos campos por `aria-describedby`. O navegador também aplica suas restrições nativas antes de permitir o evento de envio.
+## Verificação
 
-## Responsividade
-
-O CSS começa pelo layout de uma coluna para telas pequenas e amplia a composição em breakpoints de 520px, 760px e 960px. Os slides da Aula 4 sugerem conferir a interface em larguras de referência como 360px, 768px e 1280px. A existência das media queries não comprova, por si só, que a página foi testada visualmente nessas larguras.
-
-## Limites e segurança da demonstração
-
-Com JavaScript habilitado, o evento de envio válido é interceptado por `preventDefault()`, então a demonstração não envia nem armazena cadastros. O formulário não possui backend. Se o JavaScript estiver desabilitado ou falhar, não use dados reais: o navegador poderá tentar enviar o formulário pela configuração HTML. Utilize exclusivamente dados fictícios. Esta interface é uma etapa acadêmica de Front-End e não deve ser apresentada como sistema clínico pronto para uso.
-
-A presença desses recursos no código não substitui testes práticos com teclado, leitor de tela, navegador e ferramentas de validação. O comportamento visual em diferentes larguras ainda precisa ser conferido em navegador.
-
-
-## Backend da ClínicaViva
-
-A interface interna usa o projeto Supabase `clinica-agendamento-curso` (PostgreSQL 17, região `sa-east-1`). O backend usa Supabase Auth e a API de dados do PostgreSQL, com Row Level Security (RLS).
-
-### Funcionalidades implementadas
-
-- `Front-End/login.html` e `login.js`: autenticação por e-mail e senha.
-- `Front-End/painel.html` e `painel.js`: cadastro de pacientes, criação de consultas e listagem dos registros.
-- `Front-End/supabase.js`: cliente do Supabase com URL e publishable key. A chave privilegiada (`service_role`/secret) não é usada no navegador.
-- `supabase/migrations/20261209000100_clinicaviva_backend_security.sql`: remove as políticas antigas que davam acesso irrestrito a qualquer usuário autenticado e aplica permissões por perfil.
-
-### Perfis e provisionamento
-
-O painel aceita somente usuários cujo `app_metadata.role` seja `admin` ou `recepcao`. Esse valor deve ser definido por um administrador no Supabase Auth; não é lido de `user_metadata` e não pode ser escolhido pelo usuário no formulário. Não há cadastro público de contas.
-
-- `admin`: acesso de leitura e escrita às sete tabelas.
-- `recepcao`: leitura das informações de referência e cadastro/consulta de pacientes e agendamentos; sem acesso aos contratos nem à administração estrutural.
-
-Crie os usuários em **Supabase Dashboard → Authentication → Users** e defina em **App Metadata** o JSON `{"role":"admin"}` ou `{"role":"recepcao"}`. Não atribua esses perfis por User Metadata. Aplique a migration antes de usar o painel.
-
-### Segurança e limites
-
-- Todas as sete tabelas mantêm os registros existentes e ficam com RLS habilitado.
-- Somente usuários autenticados com perfil permitido recebem acesso; acesso anônimo é revogado.
-- A regra única de médico/data/horário continua sendo aplicada pelo PostgreSQL e impede conflito de agenda.
-- A tela `cadastro.html` permanece como exercício local de validação do formulário; o cadastro persistente é feito pelo painel autenticado.
-- O projeto é acadêmico e usa dados fictícios. Não utilize dados reais de pacientes nem o apresente como sistema clínico pronto para produção.
-- O backend só estará operacional depois que a migration estiver aplicada, o projeto Supabase estiver ativo e ao menos uma conta de equipe estiver provisionada.
+O código foi revisado e as configurações principais do banco foram conferidas no Supabase. A autenticação foi informada como funcional pelo usuário. Os fluxos de CRUD, permissões de recepção, acessibilidade com tecnologias assistivas e aparência em larguras diferentes ainda precisam de teste manual no navegador.
