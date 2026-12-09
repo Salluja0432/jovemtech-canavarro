@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Painel interno de pacientes e consultas da ClínicaViva.">
+  <title>Painel da equipe | ClínicaViva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="painel.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="ClínicaViva, página inicial">Clínica<span class="brand__accent">Viva</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><span id="user-role" aria-live="polite">Equipe</span></li>
+          <li><button class="button button--reset" id="logout" type="button">Sair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="section" id="conteudo">
+    <div class="container">
+      <p class="eyebrow eyebrow--dark">ÁREA INTERNA</p>
+      <h1>Painel da equipe</h1>
+      <p id="painel-feedback" class="form-status" role="status" aria-live="polite"></p>
+
+      <div class="dashboard-grid">
+        <section class="dashboard-card" aria-labelledby="titulo-paciente">
+          <h2 id="titulo-paciente">Cadastrar paciente</h2>
+          <form id="form-paciente">
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="nome-paciente">Nome completo</label>
+                <input id="nome-paciente" name="nome" type="text" maxlength="150" required>
+              </div>
+              <div class="form-field">
+                <label for="cpf-paciente">CPF (11 números)</label>
+                <input id="cpf-paciente" name="cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" required>
+              </div>
+              <div class="form-field">
+                <label for="nascimento-paciente">Data de nascimento</label>
+                <input id="nascimento-paciente" name="dt_nascimento" type="date">
+              </div>
+              <div class="form-field">
+                <label for="telefone-paciente">Telefone</label>
+                <input id="telefone-paciente" name="telefone" type="tel" maxlength="20">
+              </div>
+              <div class="form-field">
+                <label for="email-paciente">E-mail</label>
+                <input id="email-paciente" name="email" type="email" maxlength="150">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button--secondary" type="submit">Salvar paciente</button>
+            </div>
+            <p id="patient-feedback" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="dashboard-card" aria-labelledby="titulo-consulta">
+          <h2 id="titulo-consulta">Agendar consulta</h2>
+          <form id="form-consulta">
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="id_paciente">Paciente</label>
+                <select id="id_paciente" name="id_paciente" required><option value="">Carregando...</option></select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="id_medico">Médico</label>
+                <select id="id_medico" name="id_medico" required><option value="">Carregando...</option></select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="id_clinica">Clínica</label>
+                <select id="id_clinica" name="id_clinica" required><option value="">Carregando...</option></select>
+              </div>
+              <div class="form-field">
+                <label for="data_consulta">Data</label>
+                <input id="data_consulta" name="data_consulta" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="hora_consulta">Horário</label>
+                <input id="hora_consulta" name="hora_consulta" type="time" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="motivo">Motivo (opcional)</label>
+                <input id="motivo" name="motivo" type="text" maxlength="255">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="button button--secondary" type="submit">Confirmar agendamento</button>
+            </div>
+            <p id="appointment-feedback" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="dashboard-card dashboard-section" aria-labelledby="titulo-agendamentos">
+        <h2 id="titulo-agendamentos">Consultas registradas</h2>
+        <div class="data-table-wrap" id="consultas-list" aria-live="polite">Carregando consultas...</div>
+      </section>
+
+      <section class="dashboard-card dashboard-section" aria-labelledby="titulo-pacientes">
+        <h2 id="titulo-pacientes">Pacientes cadastrados</h2>
+        <div class="data-table-wrap" id="pacientes-list" aria-live="polite">Carregando pacientes...</div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__content">
+      <p><strong>ClínicaViva</strong> — Organização para clínicas, médicos e consultas.</p>
+      <p>Painel demonstrativo para equipe autorizada.</p>
+    </div>
+  </footer>
+</body>
+</html>
