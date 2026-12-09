@@ -22,7 +22,7 @@ const resources = {
     label: "clínica",
     successCreate: "Clínica cadastrada.",
     successUpdate: "Clínica atualizada.",
-    normalize: (field, value) => field === "cnpj" ? value.replace(/\\D/g, "") : value
+    normalize: (field, value) => field === "cnpj" ? value.replace(/\D/g, "") : value
   },
   doctor: {
     table: "medico",
@@ -34,7 +34,7 @@ const resources = {
     label: "médico",
     successCreate: "Médico cadastrado.",
     successUpdate: "Médico atualizado.",
-    normalize: (field, value) => field === "cpf" ? value.replace(/\\D/g, "") : value
+    normalize: (field, value) => field === "cpf" ? value.replace(/\D/g, "") : value
   },
   specialty: {
     table: "especialidade",
