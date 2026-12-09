@@ -19,23 +19,24 @@ form.addEventListener("submit", async (event) => {
   button.disabled = true;
   showMessage(feedback, "Verificando acesso...");
 
-  const email = form.elements.email.value.trim();
-  const password = form.elements.password.value;
-  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  try {
+    const email = form.elements.email.value.trim();
+    const password = form.elements.password.value;
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
 
-  if (error) {
-    showMessage(feedback, "Não foi possível entrar. Confira o e-mail e a senha.", true);
+    const role = data.user?.app_metadata?.role;
+    if (!["admin", "recepcao"].includes(role)) {
+      await supabase.auth.signOut();
+      showMessage(feedback, "Conta sem perfil de equipe autorizado. Solicite ao administrador a configuração do acesso.", true);
+      return;
+    }
+
+    window.location.replace("painel.html");
+  } catch (error) {
+    console.error("Falha no login:", error);
+    showMessage(feedback, "Não foi possível entrar. Confira o e-mail, a senha e a conexão.", true);
+  } finally {
     button.disabled = false;
-    return;
   }
-
-  const role = data.user?.app_metadata?.role;
-  if (!["admin", "recepcao"].includes(role)) {
-    await supabase.auth.signOut();
-    showMessage(feedback, "Conta sem perfil de equipe autorizado. Solicite ao administrador a configuração do acesso.", true);
-    button.disabled = false;
-    return;
-  }
-
-  window.location.replace("painel.html");
 });
