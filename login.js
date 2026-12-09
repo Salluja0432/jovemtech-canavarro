@@ -5,9 +5,9 @@ const feedback = document.querySelector("#login-feedback");
 const params = new URLSearchParams(window.location.search);
 
 if (params.get("access") === "denied") {
-  showMessage(feedback, "Esta conta não possui um perfil autorizado para esta área.", true);
+  showMessage(feedback, "Esta página é exclusiva para administradores e recepção.", true);
 } else if (params.get("access") === "error") {
-  showMessage(feedback, "Não foi possível verificar a sessão. Confira a conexão e tente entrar novamente.", true);
+  showMessage(feedback, "Não foi possível verificar a sessão. Tente novamente.", true);
 }
 
 try {
@@ -15,8 +15,11 @@ try {
   if (error) throw error;
   if (session) {
     const role = session.user.app_metadata?.role;
-    if (role === "paciente") window.location.replace("paciente.html");
-    else if (["admin", "recepcao"].includes(role)) window.location.replace("painel.html");
+    if (["admin", "recepcao"].includes(role)) window.location.replace("painel.html");
+    else if (role === "paciente") {
+      await supabase.auth.signOut();
+      showMessage(feedback, "Sua conta é de paciente. Use o acesso exclusivo do paciente.", true);
+    }
   }
 } catch (error) {
   console.error("Falha ao recuperar sessão:", error);
@@ -27,27 +30,21 @@ form.addEventListener("submit", async (event) => {
   const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   showMessage(feedback, "Verificando acesso...");
-
   try {
-    const email = form.elements.email.value.trim();
-    const password = form.elements.password.value;
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: form.elements.email.value.trim(),
+      password: form.elements.password.value
+    });
     if (error) throw error;
-
     const role = data.user?.app_metadata?.role;
-    if (role === "paciente") {
-      window.location.replace("paciente.html");
-      return;
-    }
     if (["admin", "recepcao"].includes(role)) {
       window.location.replace("painel.html");
       return;
     }
     await supabase.auth.signOut();
-    showMessage(feedback, "Esta conta ainda não possui um perfil autorizado. Solicite ajuda à administração.", true);
-    return;
+    showMessage(feedback, "Esta conta não possui perfil de equipe. Pacientes devem usar o acesso próprio.", true);
   } catch (error) {
-    console.error("Falha no login:", error);
+    console.error("Falha no login da equipe:", error);
     showMessage(feedback, "Não foi possível entrar. Confira o e-mail, a senha e a conexão.", true);
   } finally {
     button.disabled = false;
