@@ -517,3 +517,33 @@ h3 {
 @media (min-width: 960px) {
   .admin-lists { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+
+/* Ações das tabelas administrativas */
+.table-actions {
+  white-space: nowrap;
+}
+.table-action {
+  display: inline-block;
+  margin: 2px 6px 2px 0;
+  padding: 6px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-primary-dark);
+  background: var(--color-white);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.table-action:hover {
+  background: var(--color-soft);
+}
+.table-action--danger {
+  color: #8a1c1c;
+  border-color: #8a1c1c;
+}
+.table-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
