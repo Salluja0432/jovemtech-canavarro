@@ -25,7 +25,7 @@ document.querySelector("#patient-identity").textContent = "Paciente";
 document.querySelector("#patient-email").textContent = user.email ?? "";
 document.querySelector("#logout").addEventListener("click", async () => {
   await supabase.auth.signOut();
-  window.location.replace("login.html");
+  window.location.replace("paciente-login.html");
 });
 
 let patient = null;
