@@ -1,0 +1,501 @@
+/* ClínicaViva — estilos externos compartilhados, organizados em mobile-first */
+:root {
+  --color-ink: #18313f;
+  --color-muted: #435b68;
+  --color-primary: #06645f;
+  --color-primary-dark: #064d49;
+  --color-soft: #f1f6f7;
+  --color-white: #ffffff;
+  --color-border: #5f7a8a;
+  --color-focus: #8a5a00;
+  --color-error: #a32121;
+  --space-small: 8px;
+  --space-medium: 16px;
+  --space-large: 32px;
+  --space-section: 56px;
+  --radius-card: 12px;
+  --content-width: 1100px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--color-primary-dark);
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 90%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.container--narrow {
+  max-width: 760px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 10;
+  padding: 10px 14px;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+.site-header {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.site-header__content,
+.nav-list,
+.site-footer__content,
+.callout {
+  display: flex;
+  gap: var(--space-medium);
+}
+
+.site-header__content {
+  min-height: 76px;
+  align-items: flex-start;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 0;
+}
+
+.brand {
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand__accent {
+  color: var(--color-primary);
+}
+
+.nav-list {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 10px 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 56px 0;
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.hero__content {
+  max-width: var(--content-width);
+}
+
+.eyebrow {
+  margin: 0 0 var(--space-small);
+  color: var(--color-white);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.eyebrow--dark {
+  color: var(--color-primary-dark);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 760px;
+  margin-bottom: var(--space-medium);
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+h2 {
+  margin-bottom: var(--space-medium);
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+h3 {
+  margin-bottom: var(--space-small);
+  font-size: 1.2rem;
+}
+
+.hero__description {
+  max-width: 680px;
+  color: var(--color-white);
+  font-size: 1.1rem;
+}
+
+.notice {
+  max-width: 720px;
+  margin: var(--space-large) 0 0;
+  color: var(--color-white);
+  font-size: 0.95rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  color: var(--color-primary-dark);
+  background: var(--color-white);
+}
+
+.button--primary:hover {
+  background: var(--color-soft);
+}
+
+.button--primary:focus-visible,
+.hero .button:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.button--secondary {
+  color: var(--color-white);
+  background: var(--color-primary);
+}
+
+.button--secondary:hover {
+  background: var(--color-primary-dark);
+}
+
+.section {
+  padding: var(--space-section) 0;
+}
+
+.section--soft {
+  background: var(--color-soft);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.info-card {
+  padding: 24px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+}
+
+.info-card p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+.callout {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.callout > div {
+  max-width: 700px;
+}
+
+.site-footer {
+  padding: 28px 0;
+  color: var(--color-white);
+  background: var(--color-ink);
+}
+
+.site-footer__content {
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.site-footer__content p {
+  margin: 0;
+}
+
+.form-intro {
+  max-width: 760px;
+  margin-bottom: var(--space-large);
+}
+
+.form-card {
+  max-width: 760px;
+  padding: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+
+.form-card__fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.form-card__fieldset legend {
+  width: 100%;
+  margin-bottom: var(--space-medium);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-medium);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field--full {
+  grid-column: 1 / -1;
+}
+
+.form-field label {
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-ink);
+  background: var(--color-white);
+  font: inherit;
+}
+
+.form-field input[aria-invalid="true"] {
+  border: 2px solid var(--color-error);
+}
+
+.form-status {
+  margin: var(--space-medium) 0 0;
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.form-field__help,
+.form-note {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.form-actions .button--secondary {
+  border: 0;
+}
+
+.form-actions .button--reset {
+  color: var(--color-primary-dark);
+  background: var(--color-soft);
+  border-color: var(--color-border);
+}
+
+.form-field__error {
+  margin: 0;
+  color: #8a1c1c;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.form-field__error[hidden] {
+  display: none;
+}
+
+/* A partir de 520px, o espaço permite duas colunas nos cartões e formulário. */
+@media (min-width: 520px) {
+  .card-grid,
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-card {
+    padding: 24px;
+  }
+}
+
+/* Em telas maiores, a navegação e o destaque passam para uma composição horizontal. */
+@media (min-width: 760px) {
+  .site-header__content,
+  .site-footer__content,
+  .callout {
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .site-header__content {
+    padding: 0;
+  }
+
+  .nav-list {
+    justify-content: flex-end;
+  }
+
+  .hero {
+    padding: 76px 0;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (min-width: 960px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+
+/* Backend ClínicaViva: autenticação e painel interno */
+.auth-shell {
+  max-width: 560px;
+}
+
+.auth-shell > h1 {
+  margin-bottom: var(--space-medium);
+}
+
+.message--error {
+  color: var(--color-error);
+}
+
+.message--success {
+  color: var(--color-primary-dark);
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-medium);
+  margin-top: var(--space-large);
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+}
+
+.dashboard-card h2 {
+  font-size: 1.35rem;
+}
+
+.dashboard-section {
+  margin-top: var(--space-large);
+}
+
+.data-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.data-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.data-table-wrap th,
+.data-table-wrap td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.data-table-wrap th {
+  color: var(--color-ink);
+  background: var(--color-soft);
+}
+
+#user-role {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+#logout {
+  font-size: 0.95rem;
+}
+
+@media (min-width: 760px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .dashboard-card {
+    padding: 24px;
+  }
+}
