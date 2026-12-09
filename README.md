@@ -44,7 +44,7 @@ Todas as sete tabelas têm RLS habilitado. As políticas usam funções do schem
 - **admin:** acesso administrativo às tabelas estruturais e contratuais, além das operações de equipe.
 - **recepcao:** leitura dos dados de referência e operações de cadastro/consulta de pacientes e agendamentos; sem administração estrutural ou acesso a contratos.
 
-A restrição única de médico, data e horário impede que o mesmo médico tenha duas consultas no mesmo horário. As chaves estrangeiras protegem registros relacionados contra exclusão acidental.
+A restrição única de médico, data e horário impede que o mesmo médico tenha duas consultas no mesmo horário. As chaves estrangeiras protegem registros relacionados contra exclusão acidental. A tabela de médicos concede leitura à equipe somente para identificador, nome e CRM; dados como CPF, telefone e e-mail não são retornados à recepção pela Data API.
 
 ### Migrations no repositório
 
@@ -52,6 +52,7 @@ A restrição única de médico, data e horário impede que o mesmo médico tenh
 - `20261125115951_add_motivo_to_consulta.sql`
 - `20261209000100_clinicaviva_backend_security.sql`
 - `20261209000200_clinicaviva_policy_performance_tuning.sql`
+- `20261209180945_clinicaviva_medico_column_privileges.sql`
 
 O histórico de migrations registrado no projeto remoto Supabase foi conferido separadamente. Antes de executar `supabase db push` em outro ambiente, compare o histórico remoto com os arquivos versionados para evitar reaplicar alterações já existentes.
 
@@ -72,4 +73,4 @@ O site publicado em GitHub Pages e a branch de desenvolvimento são mantidos sep
 - **Revisado no código:** autenticação, verificação de perfil, formulários, consultas ao banco e interface administrativa.
 - **Ainda requer teste manual:** operações de cadastro/edição/exclusão na interface, fluxo completo com perfil `recepcao`, navegação por teclado/leitor de tela e conferência visual em diferentes larguras de tela.
 
-A presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.
+O Security Advisor ainda sinaliza a proteção contra senhas vazadas como desabilitada. A documentação do Supabase informa que essa opção está disponível no plano Pro ou superior; o projeto está no plano Free, então a opção não foi habilitada. Consulte [Password security](https://supabase.com/docs/guides/auth/password-security).\n\nA presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.
