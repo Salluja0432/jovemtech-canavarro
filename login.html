@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Acesso restrito à equipe da ClínicaViva.">
+  <title>Entrar | ClínicaViva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="ClínicaViva, página inicial">Clínica<span class="brand__accent">Viva</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list"><li><a href="index.html">Página inicial</a></li></ul>
+      </nav>
+    </div>
+  </header>
+  <main class="section" id="conteudo">
+    <div class="container auth-shell">
+      <p class="eyebrow eyebrow--dark">ÁREA RESTRITA</p>
+      <h1>Acesso da equipe</h1>
+      <p>Entre com uma conta autorizada pela administração da ClínicaViva.</p>
+      <form class="form-card" id="form-login">
+        <div class="form-grid">
+          <div class="form-field form-field--full">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="username" required>
+          </div>
+          <div class="form-field form-field--full">
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="button button--secondary" type="submit">Entrar</button>
+          <a class="button button--reset" href="index.html">Voltar</a>
+        </div>
+        <p id="login-feedback" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="form-note">O cadastro de contas é controlado no painel administrativo do Supabase. Não existe criação pública de contas nesta demonstração.</p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__content">
+      <p><strong>ClínicaViva</strong> — Organização para clínicas, médicos e consultas.</p>
+      <p>Acesso restrito a usuários autorizados.</p>
+    </div>
+  </footer>
+</body>
+</html>
