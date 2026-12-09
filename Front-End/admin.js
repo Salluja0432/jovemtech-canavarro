@@ -66,11 +66,12 @@ function cell(value, header = false) {
   return element;
 }
 
-function actionButton(label, className, handler) {
+function actionButton(label, className, handler, ariaLabel = label) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = className;
   button.textContent = label;
+  button.setAttribute("aria-label", ariaLabel);
   button.addEventListener("click", handler);
   return button;
 }
@@ -97,8 +98,8 @@ function renderTable(targetId, rows, columns, emptyText, config) {
     const actions = document.createElement("td");
     actions.className = "table-actions";
     actions.append(
-      actionButton("Editar", "table-action", () => beginEdit(config, row)),
-      actionButton("Excluir", "table-action table-action--danger", () => deleteRecord(config, row))
+      actionButton("Editar", "table-action", () => beginEdit(config, row), "Editar " + (row.nome_fantasia || row.nome || row.razao_social || config.label)),
+      actionButton("Excluir", "table-action table-action--danger", () => deleteRecord(config, row), "Excluir " + (row.nome_fantasia || row.nome || row.razao_social || config.label))
     );
     tr.append(actions);
     tbody.append(tr);
@@ -233,7 +234,7 @@ function renderAssociations() {
       cell(specialties.get(association.id_especialidade) ?? "Especialidade")
     );
     const actions = document.createElement("td");
-    actions.append(actionButton("Desvincular", "table-action table-action--danger", () => removeAssociation(association)));
+    actions.append(actionButton("Desvincular", "table-action table-action--danger", () => removeAssociation(association), "Desvincular " + (doctors.get(association.id_medico) ?? "médico") + " de " + (specialties.get(association.id_especialidade) ?? "especialidade")));
     row.append(actions);
     tbody.append(row);
   });
