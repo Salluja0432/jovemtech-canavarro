@@ -21,7 +21,7 @@ O login aceita usuários com `app_metadata.role` igual a `admin` ou `recepcao`. 
 - **admin:** pode acessar a área administrativa e executar operações autorizadas pelas políticas RLS.
 - **recepcao:** pode usar o painel de pacientes e consultas, mas não pode acessar a administração estrutural.
 
-A área administrativa permite cadastrar, editar, consultar e excluir clínicas, médicos e especialidades, além de associar/desassociar médicos e especialidades. O banco bloqueia exclusões que violem vínculos existentes.
+A área administrativa permite cadastrar, editar, consultar e excluir clínicas, médicos e especialidades, além de associar/desassociar médicos e especialidades. O banco bloqueia exclusões que violem vínculos existentes. Na tabela de médicos, a Data API libera à equipe somente identificador, nome e CRM para leitura; CPF, telefone e e-mail não são expostos à recepção. A edição pela interface altera nome e CRM, enquanto os dados pessoais são omitidos das listagens.
 
 A criação de usuários e a alteração de cargos não são disponibilizadas como cadastro público. A Edge Function de gerenciamento de cargos exige JWT de um administrador autenticado. Não coloque chaves secretas ou de serviço em arquivos desta pasta.
 
