@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Área individual do paciente da ClínicaViva.">
+  <title>Área do paciente | ClínicaViva</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="paciente.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="ClínicaViva, página inicial">Clínica<span class="brand__accent">Viva</span></a>
+      <nav aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><span id="patient-identity">Paciente</span></li>
+          <li><button class="button button--reset" id="logout" type="button">Sair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="section" id="conteudo">
+    <div class="container">
+      <p class="eyebrow eyebrow--dark">ÁREA DO PACIENTE</p>
+      <h1>Olá! Bem-vindo à sua área.</h1>
+      <p id="patient-email"></p>
+      <p id="patient-feedback" class="form-status" role="status" aria-live="polite">Verificando seu acesso...</p>
+
+      <section class="dashboard-card dashboard-section" id="profile-setup" aria-labelledby="profile-title" hidden>
+        <h2 id="profile-title">Complete seu cadastro</h2>
+        <p>Precisamos de alguns dados para criar seu registro individual e associá-lo com segurança à sua conta.</p>
+        <form id="profile-form">
+          <div class="form-grid">
+            <div class="form-field form-field--full">
+              <label for="patient-name">Nome completo</label>
+              <input id="patient-name" name="nome" type="text" maxlength="150" autocomplete="name" required>
+            </div>
+            <div class="form-field">
+              <label for="patient-cpf">CPF (11 números)</label>
+              <input id="patient-cpf" name="cpf" inputmode="numeric" pattern="[0-9]{11}" maxlength="11" autocomplete="off" required>
+            </div>
+            <div class="form-field">
+              <label for="patient-birth">Data de nascimento</label>
+              <input id="patient-birth" name="dt_nascimento" type="date" required>
+            </div>
+            <div class="form-field">
+              <label for="patient-phone">Telefone</label>
+              <input id="patient-phone" name="telefone" type="tel" maxlength="20" autocomplete="tel">
+            </div>
+            <div class="form-field form-field--full">
+              <label for="patient-address">Endereço (opcional)</label>
+              <input id="patient-address" name="endereco" type="text" maxlength="255" autocomplete="street-address">
+            </div>
+          </div>
+          <div class="form-actions"><button class="button button--secondary" type="submit">Salvar meu cadastro</button></div>
+          <p id="profile-feedback" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="form-note">Se seu CPF já estiver cadastrado na clínica, entre em contato com a recepção para vincular seu cadastro existente à conta.</p>
+      </section>
+
+      <div id="patient-dashboard" hidden>
+        <section class="dashboard-card dashboard-section" aria-labelledby="profile-summary-title">
+          <h2 id="profile-summary-title">Meu cadastro</h2>
+          <p id="profile-summary"></p>
+        </section>
+        <section class="dashboard-card dashboard-section" aria-labelledby="booking-title">
+          <h2 id="booking-title">Solicitar consulta</h2>
+          <p>Escolha a clínica, o profissional, a data e o horário desejados. A solicitação ficará registrada na sua área.</p>
+          <form id="booking-form">
+            <div class="form-grid">
+              <div class="form-field form-field--full">
+                <label for="booking-clinic">Clínica</label>
+                <select id="booking-clinic" name="id_clinica" required><option value="">Carregando...</option></select>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="booking-doctor">Médico</label>
+                <select id="booking-doctor" name="id_medico" required><option value="">Carregando...</option></select>
+              </div>
+              <div class="form-field">
+                <label for="booking-date">Data</label>
+                <input id="booking-date" name="data_consulta" type="date" required>
+              </div>
+              <div class="form-field">
+                <label for="booking-time">Horário</label>
+                <input id="booking-time" name="hora_consulta" type="time" required>
+              </div>
+              <div class="form-field form-field--full">
+                <label for="booking-reason">Motivo (opcional)</label>
+                <input id="booking-reason" name="motivo" type="text" maxlength="255">
+              </div>
+            </div>
+            <div class="form-actions"><button class="button button--secondary" type="submit">Solicitar agendamento</button></div>
+            <p id="booking-feedback" class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="dashboard-card dashboard-section" aria-labelledby="appointments-title">
+          <h2 id="appointments-title">Minhas consultas</h2>
+          <div class="data-table-wrap" id="patient-appointments" aria-live="polite">Carregando consultas...</div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container site-footer__content">
+      <p><strong>ClínicaViva</strong> — Área individual do paciente.</p>
+      <p>Seus dados e consultas são exibidos somente para sua conta e para a equipe autorizada.</p>
+    </div>
+  </footer>
+</body>
+</html>
