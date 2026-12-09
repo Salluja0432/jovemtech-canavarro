@@ -31,6 +31,7 @@ const resources = {
     cancelId: "doctor-cancel",
     key: "id_medico",
     fields: ["nome", "cpf", "crm", "telefone", "email"],
+    editFields: ["nome", "crm"],
     label: "médico",
     successCreate: "Médico cadastrado.",
     successUpdate: "Médico atualizado.",
@@ -111,7 +112,8 @@ function renderTable(targetId, rows, columns, emptyText, config) {
 
 function formPayload(config, form) {
   const payload = {};
-  config.fields.forEach((field) => {
+  const fields = form.dataset.editId ? (config.editFields ?? config.fields) : config.fields;
+  fields.forEach((field) => {
     const value = form.elements[field].value.trim();
     payload[field] = value ? config.normalize(field, value) : null;
   });
@@ -130,6 +132,7 @@ function resetEdit(config) {
   const form = document.querySelector("#" + config.formId);
   delete form.dataset.editId;
   form.reset();
+  config.fields.forEach((field) => { form.elements[field].disabled = false; });
   form.querySelector('button[type="submit"]').textContent =
     config.label === "clínica" ? "Salvar clínica" :
     config.label === "médico" ? "Salvar médico" : "Salvar especialidade";
@@ -139,12 +142,17 @@ function resetEdit(config) {
 function beginEdit(config, row) {
   const form = document.querySelector("#" + config.formId);
   form.dataset.editId = row[config.key];
+  const editableFields = config.editFields ?? config.fields;
   config.fields.forEach((field) => {
-    form.elements[field].value = row[field] ?? "";
+    form.elements[field].disabled = !editableFields.includes(field);
+    form.elements[field].value = editableFields.includes(field) ? (row[field] ?? "") : "";
   });
   form.querySelector('button[type="submit"]').textContent = "Salvar alterações";
   document.querySelector("#" + config.cancelId).hidden = false;
-  showMessage(document.querySelector("#" + config.feedbackId), "Editando " + config.label + ". Faça as alterações e salve.");
+  const editNote = config.label === "médico"
+    ? "Editando médico. CPF, telefone e e-mail não são carregados para a interface; somente nome e CRM podem ser alterados aqui."
+    : "Editando " + config.label + ". Faça as alterações e salve.";
+  showMessage(document.querySelector("#" + config.feedbackId), editNote);
   form.querySelector("input, select").focus();
 }
 
@@ -262,7 +270,7 @@ async function removeAssociation(association) {
 async function refresh() {
   const [clinics, doctors, specialties, associations] = await Promise.all([
     supabase.from("clinica").select("id_clinica,cnpj,cnes,razao_social,nome_fantasia,telefone,email,endereco").order("id_clinica"),
-    supabase.from("medico").select("id_medico,nome,cpf,crm,telefone,email").order("nome"),
+    supabase.from("medico").select("id_medico,nome,crm").order("nome"),
     supabase.from("especialidade").select("id_especialidade,nome,descricao").order("nome"),
     supabase.from("medico_especialidade").select("id_medico,id_especialidade").order("id_medico")
   ]);
