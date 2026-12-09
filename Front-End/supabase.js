@@ -15,8 +15,18 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
 });
 
 export async function requireStaff() {
-  const { data: { session }, error } = await supabase.auth.getSession();
-  if (error || !session) {
+  let session;
+  try {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    session = data.session;
+  } catch (error) {
+    console.error("Não foi possível verificar a sessão:", error);
+    window.location.replace("login.html?access=error");
+    return null;
+  }
+
+  if (!session) {
     window.location.replace("login.html");
     return null;
   }
