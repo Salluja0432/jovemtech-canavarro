@@ -6,11 +6,18 @@ const params = new URLSearchParams(window.location.search);
 
 if (params.get("access") === "denied") {
   showMessage(feedback, "Esta conta não possui permissão para acessar o painel da equipe.", true);
+} else if (params.get("access") === "error") {
+  showMessage(feedback, "Não foi possível verificar a sessão. Confira a conexão e tente entrar novamente.", true);
 }
 
-const { data: { session } } = await supabase.auth.getSession();
-if (session && ["admin", "recepcao"].includes(session.user.app_metadata?.role)) {
-  window.location.replace("painel.html");
+try {
+  const { data: { session }, error } = await supabase.auth.getSession();
+  if (error) throw error;
+  if (session && ["admin", "recepcao"].includes(session.user.app_metadata?.role)) {
+    window.location.replace("painel.html");
+  }
+} catch (error) {
+  console.error("Falha ao recuperar sessão:", error);
 }
 
 form.addEventListener("submit", async (event) => {
