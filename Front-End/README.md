@@ -48,3 +48,33 @@ O CSS começa pelo layout de uma coluna para telas pequenas e amplia a composiç
 Com JavaScript habilitado, o evento de envio válido é interceptado por `preventDefault()`, então a demonstração não envia nem armazena cadastros. O formulário não possui backend. Se o JavaScript estiver desabilitado ou falhar, não use dados reais: o navegador poderá tentar enviar o formulário pela configuração HTML. Utilize exclusivamente dados fictícios. Esta interface é uma etapa acadêmica de Front-End e não deve ser apresentada como sistema clínico pronto para uso.
 
 A presença desses recursos no código não substitui testes práticos com teclado, leitor de tela, navegador e ferramentas de validação. O comportamento visual em diferentes larguras ainda precisa ser conferido em navegador.
+
+
+## Backend da ClínicaViva
+
+A interface interna usa o projeto Supabase `clinica-agendamento-curso` (PostgreSQL 17, região `sa-east-1`). O backend usa Supabase Auth e a API de dados do PostgreSQL, com Row Level Security (RLS).
+
+### Funcionalidades implementadas
+
+- `Front-End/login.html` e `login.js`: autenticação por e-mail e senha.
+- `Front-End/painel.html` e `painel.js`: cadastro de pacientes, criação de consultas e listagem dos registros.
+- `Front-End/supabase.js`: cliente do Supabase com URL e publishable key. A chave privilegiada (`service_role`/secret) não é usada no navegador.
+- `supabase/migrations/20261209000100_clinicaviva_backend_security.sql`: remove as políticas antigas que davam acesso irrestrito a qualquer usuário autenticado e aplica permissões por perfil.
+
+### Perfis e provisionamento
+
+O painel aceita somente usuários cujo `app_metadata.role` seja `admin` ou `recepcao`. Esse valor deve ser definido por um administrador no Supabase Auth; não é lido de `user_metadata` e não pode ser escolhido pelo usuário no formulário. Não há cadastro público de contas.
+
+- `admin`: acesso de leitura e escrita às sete tabelas.
+- `recepcao`: leitura das informações de referência e cadastro/consulta de pacientes e agendamentos; sem acesso aos contratos nem à administração estrutural.
+
+Crie os usuários em **Supabase Dashboard → Authentication → Users** e defina em **App Metadata** o JSON `{"role":"admin"}` ou `{"role":"recepcao"}`. Não atribua esses perfis por User Metadata. Aplique a migration antes de usar o painel.
+
+### Segurança e limites
+
+- Todas as sete tabelas mantêm os registros existentes e ficam com RLS habilitado.
+- Somente usuários autenticados com perfil permitido recebem acesso; acesso anônimo é revogado.
+- A regra única de médico/data/horário continua sendo aplicada pelo PostgreSQL e impede conflito de agenda.
+- A tela `cadastro.html` permanece como exercício local de validação do formulário; o cadastro persistente é feito pelo painel autenticado.
+- O projeto é acadêmico e usa dados fictícios. Não utilize dados reais de pacientes nem o apresente como sistema clínico pronto para produção.
+- O backend só estará operacional depois que a migration estiver aplicada, o projeto Supabase estiver ativo e ao menos uma conta de equipe estiver provisionada.
