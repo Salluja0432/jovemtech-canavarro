@@ -9,7 +9,7 @@ const appointmentsTarget = document.querySelector("#patient-appointments");
 
 const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
 if (sessionError || !sessionData.session) {
-  window.location.replace("login.html");
+  window.location.replace("paciente-login.html");
   throw new Error("Sessão não encontrada.");
 }
 
