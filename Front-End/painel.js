@@ -13,6 +13,7 @@ const patientsList = document.querySelector("#pacientes-list");
 
 document.querySelector("#user-role").textContent =
   access.role === "admin" ? "Administrador" : "Recepção";
+if (access.role === "admin") document.querySelector("#admin-nav").hidden = false;
 
 document.querySelector("#logout").addEventListener("click", async () => {
   await supabase.auth.signOut();
