@@ -11,6 +11,14 @@ const appointmentForm = document.querySelector("#form-consulta");
 const appointmentList = document.querySelector("#consultas-list");
 const patientsList = document.querySelector("#pacientes-list");
 
+function localDateISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
+
 document.querySelector("#user-role").textContent =
   access.role === "admin" ? "Administrador" : "Recepção";
 if (access.role === "admin") document.querySelector("#admin-nav").hidden = false;
@@ -195,29 +203,40 @@ appointmentForm.addEventListener("submit", async (event) => {
   button.disabled = true;
   showMessage(appointmentFeedback, "Agendando consulta...");
 
-  const payload = {
-    id_paciente: Number(appointmentForm.elements.id_paciente.value),
-    id_medico: Number(appointmentForm.elements.id_medico.value),
-    id_clinica: Number(appointmentForm.elements.id_clinica.value),
-    data_consulta: appointmentForm.elements.data_consulta.value,
-    hora_consulta: appointmentForm.elements.hora_consulta.value,
-    status: "agendada",
-    motivo: appointmentForm.elements.motivo.value.trim() || null
-  };
-
-  const { error } = await supabase.from("consulta").insert(payload);
-  if (error) {
+  try {
+    const payload = {
+      id_paciente: Number(appointmentForm.elements.id_paciente.value),
+      id_medico: Number(appointmentForm.elements.id_medico.value),
+      id_clinica: Number(appointmentForm.elements.id_clinica.value),
+      data_consulta: appointmentForm.elements.data_consulta.value,
+      hora_consulta: appointmentForm.elements.hora_consulta.value,
+      status: "agendada",
+      motivo: appointmentForm.elements.motivo.value.trim() || null
+    };
+    const { error } = await supabase.from("consulta").insert(payload);
+    if (error) throw error;
+    appointmentForm.reset();
+    appointmentForm.elements.data_consulta.min = localDateISO();
+    showMessage(appointmentFeedback, "Consulta registrada com sucesso.");
+    try {
+      await refresh();
+    } catch (refreshError) {
+      console.error("Consulta salva, mas houve falha ao atualizar o painel:", refreshError);
+      showMessage(appointmentFeedback, "Consulta salva, mas a listagem não foi atualizada. Recarregue a página.", true);
+    }
+  } catch (error) {
+    console.error("Falha ao agendar consulta:", error);
     const message = error.code === "23505"
       ? "Esse médico já possui uma consulta nesse dia e horário."
-      : "Não foi possível agendar. Confira os dados e as permissões.";
+      : error.code === "23503"
+        ? "Paciente, médico ou clínica não encontrado. Atualize a página e tente novamente."
+        : error.code === "42501"
+          ? "A operação foi bloqueada pelas permissões do banco."
+          : "Não foi possível agendar. Verifique a conexão, os dados e as permissões.";
     showMessage(appointmentFeedback, message, true);
-  } else {
-    appointmentForm.reset();
-    appointmentForm.elements.data_consulta.min = new Date().toLocaleDateString("en-CA");
-    showMessage(appointmentFeedback, "Consulta registrada com sucesso.");
-    await loadAppointments();
+  } finally {
+    button.disabled = false;
   }
-  button.disabled = false;
 });
 
 async function refresh() {
@@ -226,7 +245,7 @@ async function refresh() {
 }
 
 try {
-  appointmentForm.elements.data_consulta.min = new Date().toLocaleDateString("en-CA");
+  appointmentForm.elements.data_consulta.min = localDateISO();
   await refresh();
   showMessage(feedback, "Conectado ao banco de dados. Acesso autenticado e autorizado.");
 } catch (error) {
