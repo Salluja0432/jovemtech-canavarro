@@ -40,15 +40,15 @@
           <h2 id="clinic-title">Cadastrar clínica</h2>
           <form id="clinic-form">
             <div class="form-grid">
-              <div class="form-field"><label for="clinic-cnpj">CNPJ</label><input id="clinic-cnpj" name="cnpj" required maxlength="18"></div>
+              <div class="form-field"><label for="clinic-cnpj">CNPJ</label><input id="clinic-cnpj" name="cnpj" required maxlength="18" inputmode="numeric" pattern="[0-9./-]{14,18}" title="Informe um CNPJ com 14 números."></div>
               <div class="form-field"><label for="clinic-cnes">CNES (opcional)</label><input id="clinic-cnes" name="cnes" maxlength="20"></div>
-              <div class="form-field form-field--full"><label for="clinic-legal">Razão social</label><input id="clinic-legal" name="razao_social" required maxlength="180"></div>
+              <div class="form-field form-field--full"><label for="clinic-legal">Razão social</label><input id="clinic-legal" name="razao_social" required maxlength="150"></div>
               <div class="form-field form-field--full"><label for="clinic-name">Nome fantasia</label><input id="clinic-name" name="nome_fantasia" maxlength="150"></div>
               <div class="form-field"><label for="clinic-phone">Telefone</label><input id="clinic-phone" name="telefone" type="tel" maxlength="20"></div>
               <div class="form-field"><label for="clinic-email">E-mail</label><input id="clinic-email" name="email" type="email" maxlength="150"></div>
               <div class="form-field form-field--full"><label for="clinic-address">Endereço</label><input id="clinic-address" name="endereco" maxlength="255"></div>
             </div>
-            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar clínica</button></div>
+            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar clínica</button><button class="button button--reset" id="clinic-cancel" type="button" hidden>Cancelar edição</button></div>
             <p class="form-status" id="clinic-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
@@ -63,7 +63,7 @@
               <div class="form-field"><label for="doctor-phone">Telefone</label><input id="doctor-phone" name="telefone" type="tel" maxlength="20"></div>
               <div class="form-field"><label for="doctor-email">E-mail</label><input id="doctor-email" name="email" type="email" maxlength="150"></div>
             </div>
-            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar médico</button></div>
+            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar médico</button><button class="button button--reset" id="doctor-cancel" type="button" hidden>Cancelar edição</button></div>
             <p class="form-status" id="doctor-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
@@ -72,14 +72,34 @@
           <h2 id="specialty-title">Cadastrar especialidade</h2>
           <form id="specialty-form">
             <div class="form-grid">
-              <div class="form-field form-field--full"><label for="specialty-name">Nome</label><input id="specialty-name" name="nome" required maxlength="120"></div>
+              <div class="form-field form-field--full"><label for="specialty-name">Nome</label><input id="specialty-name" name="nome" required maxlength="100"></div>
               <div class="form-field form-field--full"><label for="specialty-description">Descrição (opcional)</label><input id="specialty-description" name="descricao" maxlength="255"></div>
             </div>
-            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar especialidade</button></div>
+            <div class="form-actions"><button class="button button--secondary" type="submit">Salvar especialidade</button><button class="button button--reset" id="specialty-cancel" type="button" hidden>Cancelar edição</button></div>
             <p class="form-status" id="specialty-feedback" role="status" aria-live="polite"></p>
           </form>
         </section>
       </div>
+
+      <section class="dashboard-card dashboard-section" aria-labelledby="association-title">
+        <h2 id="association-title">Vincular médico e especialidade</h2>
+        <p class="form-note">Associe um médico a uma ou mais especialidades cadastradas. A mesma associação não pode ser repetida.</p>
+        <form id="association-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="association-doctor">Médico</label>
+              <select id="association-doctor" name="id_medico" required><option value="">Cadastre ou carregue um médico</option></select>
+            </div>
+            <div class="form-field">
+              <label for="association-specialty">Especialidade</label>
+              <select id="association-specialty" name="id_especialidade" required><option value="">Cadastre ou carregue uma especialidade</option></select>
+            </div>
+          </div>
+          <div class="form-actions"><button class="button button--secondary" type="submit">Vincular especialidade</button></div>
+          <p class="form-status" id="association-feedback" role="status" aria-live="polite"></p>
+        </form>
+        <div class="data-table-wrap" id="association-list" aria-live="polite">Carregando associações...</div>
+      </section>
 
       <section class="dashboard-card dashboard-section" aria-labelledby="registry-title">
         <h2 id="registry-title">Cadastros existentes</h2>
@@ -89,7 +109,7 @@
           <div><h3>Especialidades</h3><div class="data-table-wrap" id="specialty-list" aria-live="polite">Carregando...</div></div>
         </div>
       </section>
-      <p class="form-note">Esta tela permite cadastrar e consultar clínicas, médicos e especialidades. A criação de contas de acesso e a alteração de permissões continuam sob controle do Supabase Auth.</p>
+      <p class="form-note">Esta tela permite cadastrar, consultar, editar e excluir cadastros estruturais, além de vincular médicos a especialidades. Exclusões que afetem consultas, contratos ou associações existentes são bloqueadas pelas restrições do banco. A criação de contas e a alteração de permissões continuam sob controle do Supabase Auth.</p>
     </div>
   </main>
   <footer class="site-footer"><div class="container site-footer__content"><p><strong>ClínicaViva</strong> — Administração interna.</p><p>Acesso exclusivo ao perfil administrador.</p></div></footer>
