@@ -170,8 +170,10 @@ async function loadAppointments() {
   appointmentList.append(table);
 }
 
-patientForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
-
+patientForm.addEventListener("input", (event) => {
+  event.target.setCustomValidity("");
+  if (event.target.name === "password" || event.target.name === "password_confirmation") patientForm.elements.password_confirmation.setCustomValidity("");
+});
 patientForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const valid = validateFields(patientForm, [
@@ -180,47 +182,47 @@ patientForm.addEventListener("submit", async (event) => {
     ["telefone", (value) => !value.trim() || isPhoneValid(value), "Informe um telefone com 8 a 15 números."],
     ["dt_nascimento", (value) => !value || isDatePastOrToday(value), "A data de nascimento não pode estar no futuro."]
   ]);
-  if (!valid) {
-    showMessage(patientFeedback, "Revise os campos destacados antes de salvar.", true);
+  if (!valid) { showMessage(patientFeedback, "Revise os campos destacados antes de continuar.", true); return; }
+  const password = patientForm.elements.password.value;
+  const confirmation = patientForm.elements.password_confirmation.value;
+  if (password.length < 8 || password.length > 72) {
+    patientForm.elements.password.setCustomValidity("A senha deve ter entre 8 e 72 caracteres.");
+    patientForm.elements.password.reportValidity();
+    patientForm.elements.password.focus();
     return;
   }
-
+  if (password !== confirmation) {
+    patientForm.elements.password_confirmation.setCustomValidity("As senhas não coincidem.");
+    patientForm.elements.password_confirmation.reportValidity();
+    patientForm.elements.password_confirmation.focus();
+    return;
+  }
   const button = patientForm.querySelector('button[type="submit"]');
   button.disabled = true;
-  showMessage(patientFeedback, "Salvando paciente...");
-
+  showMessage(patientFeedback, "Criando a conta de acesso e cadastrando o paciente...");
   try {
     const payload = {
-      cpf: patientForm.elements.cpf.value.replace(/\D/g, ""),
-      nome: patientForm.elements.nome.value.trim().replace(/\s+/g, " "),
+      nome: patientForm.elements.nome.value.trim().replace(/\\s+/g, " "),
+      cpf: patientForm.elements.cpf.value.replace(/\\D/g, ""),
       dt_nascimento: patientForm.elements.dt_nascimento.value || null,
       telefone: patientForm.elements.telefone.value.trim() || null,
-      email: patientForm.elements.email.value.trim() || null
+      email: patientForm.elements.email.value.trim(),
+      password
     };
-
-    const { error } = await supabase.from("paciente").insert(payload);
-    if (error) {
-      const message = error.code === "23505"
-        ? "Já existe um paciente cadastrado com esse CPF."
-        : error.code === "42501"
-          ? "A operação foi bloqueada pelas permissões do banco."
-          : "Não foi possível salvar. Confira os campos, a conexão e as permissões.";
-      throw new Error(message);
-    }
+    const { data, error } = await supabase.functions.invoke("clinicaviva-create-patient-account", { body: payload });
+    if (error) throw new Error(data?.error || error.message || "Não foi possível criar o paciente e sua conta.");
+    if (data?.error || !data?.ok) throw new Error(data?.error || "Não foi possível concluir o cadastro.");
     patientForm.reset();
-    showMessage(patientFeedback, "Paciente cadastrado com sucesso.");
-    try {
-      await refresh();
-    } catch (refreshError) {
-      console.error("Paciente salvo, mas o painel não foi atualizado:", refreshError);
-      showMessage(patientFeedback, "Paciente salvo, mas a listagem não foi atualizada. Recarregue a página.", true);
+    showMessage(patientFeedback, "Paciente cadastrado e conta de acesso criada. Entregue a senha inicial ao paciente por um canal seguro.");
+    try { await refresh(); }
+    catch (refreshError) {
+      console.error("Paciente criado, mas o painel não foi atualizado:", refreshError);
+      showMessage(patientFeedback, "Paciente e conta criados, mas a listagem não foi atualizada. Recarregue a página.", true);
     }
   } catch (error) {
-    console.error("Falha ao salvar paciente:", error);
-    showMessage(patientFeedback, error.message || "Não foi possível salvar o paciente.", true);
-  } finally {
-    button.disabled = false;
-  }
+    console.error("Falha ao criar paciente e conta:", error);
+    showMessage(patientFeedback, error.message || "Não foi possível concluir o cadastro.", true);
+  } finally { button.disabled = false; }
 });
 
 appointmentForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
