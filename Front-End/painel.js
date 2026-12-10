@@ -223,6 +223,8 @@ patientForm.addEventListener("submit", async (event) => {
   }
 });
 
+appointmentForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
+
 appointmentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = appointmentForm.querySelector('button[type="submit"]');
