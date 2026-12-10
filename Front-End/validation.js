@@ -67,3 +67,10 @@ export function validateFields(form, rules) {
   }
   return form.reportValidity();
 }
+
+export function isDatePastOrToday(value) {
+  if (!value) return false;
+  const today = new Date();
+  const localToday = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, "0"), String(today.getDate()).padStart(2, "0")].join("-");
+  return value <= localToday;
+}
