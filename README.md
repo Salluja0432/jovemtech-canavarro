@@ -58,7 +58,7 @@ O diretório `supabase/migrations/` contém as sete migrations correspondentes a
 - `20261209184805_clinicaviva_patient_portal.sql`
 - `20261209185357_clinicaviva_patient_booking_guardrails.sql`
 
-Os nomes e versões foram alinhados ao histórico `supabase_migrations.schema_migrations) consultado no projeto remoto. As duas migrations iniciais foram recuperadas dos scripts SQL versionados em `Banco de Dados/`; a migration de motivo foi reduzida ao DDL, sem a consulta de conferência que pertence ao roteiro manual. Não execute `supabase db push` sem comparar novamente o histórico remoto e revisar as migrations no ambiente de destino.
+Os nomes e versões foram alinhados ao histórico `supabase_migrations.schema_migrations` consultado no projeto remoto. As duas migrations iniciais foram recuperadas dos scripts SQL versionados em `Banco de Dados/`; a migration de motivo foi reduzida ao DDL, sem a consulta de conferência que pertence ao roteiro manual. Não execute `supabase db push` sem comparar novamente o histórico remoto e revisar as migrations no ambiente de destino.
 
 ### Edge Function de cargos
 
@@ -72,9 +72,12 @@ O site publicado em GitHub Pages e a branch de desenvolvimento são mantidos sep
 
 ## Estado de validação
 
-- **Verificado no Supabase:** projeto ativo, sete tabelas com RLS, quatro migrations registradas, perfil administrativo salvo em `app_metadata` e Edge Function ativa.
+- **Verificado no Supabase:** projeto ativo, sete tabelas com RLS, sete migrations registradas, perfil administrativo salvo em `app_metadata` e Edge Function ativa.
 - **Informado pelo usuário:** login bem-sucedido na versão publicada.
-- **Revisado no código:** autenticação, verificação de perfil, formulários, consultas ao banco, validações de entrada e interface administrativa.\n- **Verificado no banco durante os testes:** uma consulta solicitada pelo portal do paciente foi persistida; um médico cadastrado pela interface administrativa também apareceu na tabela `medico`. O registro de teste do médico possui CRM fora do formato esperado e foi mantido sem alteração; a nova validação evita repetir esse erro em cadastros futuros.
+- **Revisado no código:** autenticação, verificação de perfil, formulários, consultas ao banco, validações de entrada e interface administrativa.
+- **Verificado no banco durante os testes:** uma consulta solicitada pelo portal do paciente foi persistida; um médico cadastrado pela interface administrativa também apareceu na tabela `medico`. O registro de teste do médico possui CRM fora do formato esperado e foi mantido sem alteração; a nova validação evita repetir esse erro em cadastros futuros.
 - **Ainda requer teste manual:** edição e exclusão de clínicas, médicos e especialidades; vínculos médico-especialidade; fluxo completo com perfil `recepcao`; navegação por teclado/leitor de tela; e conferência visual em diferentes larguras de tela. A correção responsiva e as novas validações foram gravadas na branch de desenvolvimento, mas ainda não foram testadas em navegador nem publicadas.
 
-O Security Advisor ainda sinaliza a proteção contra senhas vazadas como desabilitada. A documentação do Supabase informa que essa opção está disponível no plano Pro ou superior; o projeto está no plano Free, então a opção não foi habilitada. Consulte [Password security](https://supabase.com/docs/guides/auth/password-security).\n\nA presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.
+O Security Advisor ainda sinaliza a proteção contra senhas vazadas como desabilitada. A documentação do Supabase informa que essa opção está disponível no plano Pro ou superior; o projeto está no plano Free, então a opção não foi habilitada. Consulte [Password security](https://supabase.com/docs/guides/auth/password-security).
+
+A presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.
