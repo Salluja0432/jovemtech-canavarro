@@ -166,7 +166,7 @@ async function saveRecord(config, event) {
     : config.label === "médico"
       ? [
           ["nome", isFullNameValid, "Informe nome e sobrenome, usando letras."],
-          ["cpf", isCpfValid, "Informe um CPF válido, com 11 dígitos verificadores corretos."],
+          ["cpf", isCpfValid, "Os 11 dígitos informados não formam um CPF válido. Confira os dois dígitos verificadores."],
           ["crm", isCrmValid, "Use o formato CRM-UF-NÚMERO, por exemplo CRM-SE-12345."],
           ["telefone", (value) => !value.trim() || isPhoneValid(value), "Informe um telefone com 8 a 15 números."]
         ]
