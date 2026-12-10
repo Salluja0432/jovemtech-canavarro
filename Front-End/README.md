@@ -7,13 +7,15 @@ Interface web do sistema acadêmico ClínicaViva, desenvolvida para o curso Jove
 - `index.html` — apresentação pública da ClínicaViva.
 - `cadastro.html` — exercício de formulário e validação local; não envia nem armazena dados.
 - `login.html` — entrada da equipe via Supabase Auth.
+- `paciente-login.html` — autenticação dos pacientes.
+- `paciente.html` — área do paciente para consultar agendamentos e solicitar consultas.
 - `painel.html` — cadastro de pacientes, agendamento e consulta de registros.
 - `admin.html` — gestão de clínicas, médicos, especialidades e associações médico-especialidade.
 - `styles.css` — estilos compartilhados.
 - `script.js` — validação do formulário demonstrativo.
 - `validation.js` — validações compartilhadas de CPF, CNPJ, CRM, telefone, nome e datas.
 - `supabase.js` — cliente público do Supabase e verificação do perfil da sessão.
-- `login.js`, `painel.js`, `admin.js` — lógica das respectivas áreas.
+- `login.js`, `paciente-login.js`, `paciente.js`, `painel.js`, `admin.js` — lógica das respectivas áreas.
 
 ## Acesso e permissões
 
@@ -47,4 +49,4 @@ O formulário `cadastro.html` é independente do backend e serve apenas como dem
 
 O código e as configurações principais do banco foram revisados. O usuário confirmou um cadastro de médico pela interface e a gravação correspondente foi conferida na tabela `medico`; o CRM desse registro de teste não segue o formato esperado, motivo pelo qual a validação foi reforçada. Uma solicitação de consulta do portal do paciente também foi conferida no banco. A responsividade das tabelas recebeu correção de CSS.
 
-Ainda precisam de teste manual no navegador: edição e exclusão dos cadastros, vínculos médico-especialidade, fluxo completo da recepção, validação dos campos em tempo real, navegação por teclado/leitor de tela e visualização em larguras diferentes. As alterações estão na branch de desenvolvimento e não foram publicadas em `gh-pages`.
+Ainda precisam de teste manual no navegador: edição e exclusão dos cadastros, vínculos médico-especialidade, fluxo completo da recepção, validação dos campos em tempo real, navegação por teclado/leitor de tela e visualização em larguras diferentes. As versões de execução foram sincronizadas para `gh-pages` em 10/12/2026. A conferência final em navegador após a publicação ainda precisa ser realizada.
