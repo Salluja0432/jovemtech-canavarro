@@ -49,13 +49,22 @@
                 <label for="telefone-paciente">Telefone</label>
                 <input id="telefone-paciente" name="telefone" type="tel" maxlength="20">
               </div>
-              <div class="form-field">
+              <div class="form-field form-field--full">
                 <label for="email-paciente">E-mail</label>
-                <input id="email-paciente" name="email" type="email" maxlength="150">
+                <input id="email-paciente" name="email" type="email" autocomplete="email" maxlength="150" required>
+              </div>
+              <div class="form-field">
+                <label for="senha-paciente">Senha inicial</label>
+                <input id="senha-paciente" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="ajuda-senha-paciente">
+                <p class="form-field__help" id="ajuda-senha-paciente">Defina uma senha com pelo menos 8 caracteres e informe-a ao paciente com segurança.</p>
+              </div>
+              <div class="form-field">
+                <label for="confirmar-senha-paciente">Confirmar senha</label>
+                <input id="confirmar-senha-paciente" name="password_confirmation" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
               </div>
             </div>
             <div class="form-actions">
-              <button class="button button--secondary" type="submit">Salvar paciente</button>
+              <button class="button button--secondary" type="submit">Criar paciente e acesso</button>
             </div>
             <p id="patient-feedback" class="form-status" role="status" aria-live="polite"></p>
           </form>
