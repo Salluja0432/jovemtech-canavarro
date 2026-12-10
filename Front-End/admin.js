@@ -305,8 +305,12 @@ async function refresh() {
   renderTable("clinic-list", state.clinics,
     [["nome_fantasia", "Nome fantasia"], ["razao_social", "Razão social"], ["cnpj", "CNPJ"]],
     "Nenhuma clínica cadastrada.", resources.clinic);
-  renderTable("doctor-list", state.doctors,
-    [["nome", "Médico"], ["crm", "CRM"]],
+  const doctorRows = state.doctors.map((doctor) => ({
+    ...doctor,
+    crm_status: isCrmValid(doctor.crm) ? "Formato conferido" : "Revisar formato do CRM"
+  }));
+  renderTable("doctor-list", doctorRows,
+    [["nome", "Médico"], ["crm", "CRM"], ["crm_status", "Validação"]],
     "Nenhum médico cadastrado.", resources.doctor);
   renderTable("specialty-list", state.specialties,
     [["nome", "Especialidade"], ["descricao", "Descrição"]],
