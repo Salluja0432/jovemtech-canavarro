@@ -17,12 +17,10 @@ declare
 begin
   v_meta := coalesce(new.raw_user_meta_data, '{}'::jsonb);
   if v_meta ->> 'clinicaviva_registration' is distinct from 'patient' then return new; end if;
-
   v_name := regexp_replace(trim(coalesce(v_meta ->> 'nome', '')), '\s+', ' ', 'g');
   v_cpf := regexp_replace(coalesce(v_meta ->> 'cpf', ''), '\D', '', 'g');
   v_phone := regexp_replace(coalesce(v_meta ->> 'telefone', ''), '\D', '', 'g');
   v_birth := coalesce(v_meta ->> 'nascimento', '');
-
   if length(v_name) > 150 or cardinality(regexp_split_to_array(v_name, '\s+')) < 2
      or v_name !~ '^[[:alpha:]][[:alpha:] ''’-]+$' then
     raise exception 'Nome completo inválido.' using errcode = '22023';
@@ -30,19 +28,16 @@ begin
   if length(v_cpf) <> 11 or v_cpf ~ '^([0-9])\1{10}$' then
     raise exception 'CPF inválido.' using errcode = '22023';
   end if;
-
   v_sum := 0;
   for i in 1..9 loop v_sum := v_sum + substring(v_cpf from i for 1)::integer * (11 - i); end loop;
   v_digit := (v_sum * 10) % 11;
   if v_digit = 10 then v_digit := 0; end if;
   if v_digit <> substring(v_cpf from 10 for 1)::integer then raise exception 'CPF inválido.' using errcode = '22023'; end if;
-
   v_sum := 0;
   for i in 1..10 loop v_sum := v_sum + substring(v_cpf from i for 1)::integer * (12 - i); end loop;
   v_digit := (v_sum * 10) % 11;
   if v_digit = 10 then v_digit := 0; end if;
   if v_digit <> substring(v_cpf from 11 for 1)::integer then raise exception 'CPF inválido.' using errcode = '22023'; end if;
-
   if length(v_phone) < 8 or length(v_phone) > 15 or v_phone ~ '^([0-9])\1+$' then
     raise exception 'Telefone inválido.' using errcode = '22023';
   end if;
@@ -52,7 +47,6 @@ begin
   if exists (select 1 from public.paciente p where p.cpf = v_cpf) then
     raise exception 'CPF já cadastrado. Procure a recepção para vincular a conta existente.' using errcode = '23505';
   end if;
-
   new.raw_app_meta_data := coalesce(new.raw_app_meta_data, '{}'::jsonb) || jsonb_build_object('role', 'paciente');
   return new;
 end;
@@ -79,14 +73,11 @@ begin
   return new;
 end;
 $$;
-
 revoke all on function private.clinicaviva_prepare_patient_signup() from public, anon, authenticated;
 revoke all on function private.clinicaviva_create_patient_profile() from public, anon, authenticated;
-
 drop trigger if exists clinicaviva_prepare_patient_signup on auth.users;
 create trigger clinicaviva_prepare_patient_signup before insert on auth.users
 for each row execute function private.clinicaviva_prepare_patient_signup();
-
 drop trigger if exists clinicaviva_create_patient_profile on auth.users;
 create trigger clinicaviva_create_patient_profile after insert on auth.users
 for each row execute function private.clinicaviva_create_patient_profile();
