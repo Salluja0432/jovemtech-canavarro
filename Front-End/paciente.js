@@ -1,4 +1,5 @@
 import { supabase, showMessage } from "./supabase.js";
+import { isCpfValid, isFullNameValid, isPhoneValid, isDatePastOrToday, isDateTodayOrLater, validateFields } from "./validation.js";
 
 const feedback = document.querySelector("#patient-feedback");
 const profileSetup = document.querySelector("#profile-setup");
