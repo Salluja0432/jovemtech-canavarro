@@ -46,15 +46,19 @@ Todas as sete tabelas têm RLS habilitado. As políticas usam funções do schem
 
 A restrição única de médico, data e horário impede que o mesmo médico tenha duas consultas no mesmo horário. As chaves estrangeiras protegem registros relacionados contra exclusão acidental. A tabela de médicos concede leitura à equipe somente para identificador, nome e CRM; dados como CPF, telefone e e-mail não são retornados à recepção pela Data API.
 
-### Migrations no repositório
+### Migrations versionadas
+
+O diretório `supabase/migrations/` contém as sete migrations correspondentes ao histórico consultado no projeto Supabase:
 
 - `20261124143612_create_clinic_booking_schema.sql`
 - `20261125115951_add_motivo_to_consulta.sql`
-- `20261209000100_clinicaviva_backend_security.sql`
-- `20261209000200_clinicaviva_policy_performance_tuning.sql`
+- `20261209162826_clinicaviva_backend_security.sql`
+- `20261209162909_clinicaviva_policy_performance_tuning.sql`
 - `20261209180945_clinicaviva_medico_column_privileges.sql`
+- `20261209184805_clinicaviva_patient_portal.sql`
+- `20261209185357_clinicaviva_patient_booking_guardrails.sql`
 
-O histórico de migrations registrado no projeto remoto Supabase foi conferido separadamente. Antes de executar `supabase db push` em outro ambiente, compare o histórico remoto com os arquivos versionados para evitar reaplicar alterações já existentes.
+Os nomes e versões foram alinhados ao histórico `supabase_migrations.schema_migrations` consultado no projeto remoto. As duas migrations iniciais foram recuperadas dos scripts SQL versionados em `Banco de Dados/`; a migration de motivo foi reduzida ao DDL, sem a consulta de conferência que pertence ao roteiro manual. Não execute `supabase db push` sem comparar novamente o histórico remoto e revisar as migrations no ambiente de destino.
 
 ### Edge Function de cargos
 
@@ -62,15 +66,18 @@ A função `clinicaviva-manage-staff-role` permite alterar `app_metadata.role` e
 
 ## Como visualizar
 
-Abra `Front-End/index.html` em um navegador para ver a apresentação. Para usar a área interna, configure o projeto Supabase, aplique as migrations no ambiente correspondente e utilize uma conta de equipe provisionada com o perfil correto.
+Para visualizar localmente, abra `Front-End/index.html`. No GitHub Pages, o ponto de entrada publicado é `index.html` na raiz da branch `gh-pages`; os arquivos de execução da raiz são cópias sincronizadas de `Front-End/`. Para usar a área interna, configure o projeto Supabase e utilize uma conta provisionada com o perfil correto.
 
-O site publicado em GitHub Pages e a branch de desenvolvimento são mantidos separadamente. O desenvolvimento atual ocorre em `feat/clinicaviva-interface`; a branch `gh-pages` não é atualizada automaticamente por estas alterações.
+O desenvolvimento ocorre em `feat/clinicaviva-interface`. Em 10/12/2026, os arquivos da publicação e a pasta `Front-End/` em `gh-pages` foram sincronizados a partir dessa branch. A sincronização é manual, não automática.
 
 ## Estado de validação
 
-- **Verificado no Supabase:** projeto ativo, sete tabelas com RLS, quatro migrations registradas, perfil administrativo salvo em `app_metadata` e Edge Function ativa.
+- **Verificado no Supabase:** projeto ativo, sete tabelas com RLS, sete migrations registradas, perfil administrativo salvo em `app_metadata` e Edge Function ativa.
 - **Informado pelo usuário:** login bem-sucedido na versão publicada.
-- **Revisado no código:** autenticação, verificação de perfil, formulários, consultas ao banco e interface administrativa.
-- **Ainda requer teste manual:** operações de cadastro/edição/exclusão na interface, fluxo completo com perfil `recepcao`, navegação por teclado/leitor de tela e conferência visual em diferentes larguras de tela.
+- **Revisado no código:** autenticação, verificação de perfil, formulários, consultas ao banco, validações de entrada e interface administrativa.
+- **Verificado no banco durante os testes:** uma consulta solicitada pelo portal do paciente foi persistida; um médico cadastrado pela interface administrativa também apareceu na tabela `medico`. O registro de teste do médico possui CRM fora do formato esperado e foi mantido sem alteração; a nova validação evita repetir esse erro em cadastros futuros.
+- **Ainda requer teste manual:** edição e exclusão de clínicas, médicos e especialidades; vínculos médico-especialidade; fluxo completo com perfil `recepcao`; navegação por teclado/leitor de tela; e conferência visual em diferentes larguras de tela. As correções responsivas e as novas validações foram publicadas em 10/12/2026, mas a conferência final em navegador após a publicação ainda está pendente.
 
-O Security Advisor ainda sinaliza a proteção contra senhas vazadas como desabilitada. A documentação do Supabase informa que essa opção está disponível no plano Pro ou superior; o projeto está no plano Free, então a opção não foi habilitada. Consulte [Password security](https://supabase.com/docs/guides/auth/password-security).\n\nA presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.
+O Security Advisor ainda sinaliza a proteção contra senhas vazadas como desabilitada. A documentação do Supabase informa que essa opção está disponível no plano Pro ou superior; o projeto está no plano Free, então a opção não foi habilitada. Consulte [Password security](https://supabase.com/docs/guides/auth/password-security).
+
+A presença de código ou políticas não substitui os testes operacionais. Não utilize dados pessoais ou clínicos reais.

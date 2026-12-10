@@ -59,8 +59,8 @@
           <form id="doctor-form">
             <div class="form-grid">
               <div class="form-field form-field--full"><label for="doctor-name">Nome completo</label><input id="doctor-name" name="nome" required maxlength="150"></div>
-              <div class="form-field"><label for="doctor-cpf">CPF</label><input id="doctor-cpf" name="cpf" required maxlength="11" inputmode="numeric" pattern="[0-9]{11}"></div>
-              <div class="form-field"><label for="doctor-crm">CRM</label><input id="doctor-crm" name="crm" required maxlength="30"></div>
+              <div class="form-field"><label for="doctor-cpf">CPF</label><input id="doctor-cpf" name="cpf" type="text" required maxlength="14" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" aria-describedby="doctor-cpf-help"><small class="form-field__help" id="doctor-cpf-help">Digite os 11 números ou use o formato 000.000.000-00. Além da quantidade, os dois dígitos verificadores precisam estar corretos.</small></div>
+              <div class="form-field"><label for="doctor-crm">CRM</label><input id="doctor-crm" name="crm" required maxlength="30" placeholder="CRM-SE-12345" aria-describedby="doctor-crm-help"><small class="form-field__help" id="doctor-crm-help">Informe a sigla CRM, a UF e o número de registro. Exemplo: CRM-SE-12345.</small></div>
               <div class="form-field"><label for="doctor-phone">Telefone</label><input id="doctor-phone" name="telefone" type="tel" maxlength="20"></div>
               <div class="form-field"><label for="doctor-email">E-mail</label><input id="doctor-email" name="email" type="email" maxlength="150"></div>
             </div>
