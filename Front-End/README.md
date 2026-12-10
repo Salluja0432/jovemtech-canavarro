@@ -10,7 +10,8 @@ Interface web do sistema acadêmico ClínicaViva, desenvolvida para o curso Jove
 - `painel.html` — cadastro de pacientes, agendamento e consulta de registros.
 - `admin.html` — gestão de clínicas, médicos, especialidades e associações médico-especialidade.
 - `styles.css` — estilos compartilhados.
-- `script.js` — validação do formulário demonstrativo.\n- `validation.js` — validações compartilhadas de CPF, CNPJ, CRM, telefone, nome e datas.
+- `script.js` — validação do formulário demonstrativo.
+- `validation.js` — validações compartilhadas de CPF, CNPJ, CRM, telefone, nome e datas.
 - `supabase.js` — cliente público do Supabase e verificação do perfil da sessão.
 - `login.js`, `painel.js`, `admin.js` — lógica das respectivas áreas.
 
@@ -44,4 +45,6 @@ O formulário `cadastro.html` é independente do backend e serve apenas como dem
 
 ## Verificação
 
-O código e as configurações principais do banco foram revisados. O usuário confirmou um cadastro de médico pela interface e a gravação correspondente foi conferida na tabela `medico`; o CRM desse registro de teste não segue o formato esperado, motivo pelo qual a validação foi reforçada. Uma solicitação de consulta do portal do paciente também foi conferida no banco. A responsividade das tabelas recebeu correção de CSS.\n\nAinda precisam de teste manual no navegador: edição e exclusão dos cadastros, vínculos médico-especialidade, fluxo completo da recepção, validação dos campos em tempo real, navegação por teclado/leitor de tela e visualização em larguras diferentes. As alterações estão na branch de desenvolvimento e não foram publicadas em `gh-pages`.
+O código e as configurações principais do banco foram revisados. O usuário confirmou um cadastro de médico pela interface e a gravação correspondente foi conferida na tabela `medico`; o CRM desse registro de teste não segue o formato esperado, motivo pelo qual a validação foi reforçada. Uma solicitação de consulta do portal do paciente também foi conferida no banco. A responsividade das tabelas recebeu correção de CSS.
+
+Ainda precisam de teste manual no navegador: edição e exclusão dos cadastros, vínculos médico-especialidade, fluxo completo da recepção, validação dos campos em tempo real, navegação por teclado/leitor de tela e visualização em larguras diferentes. As alterações estão na branch de desenvolvimento e não foram publicadas em `gh-pages`.
