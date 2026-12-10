@@ -10,7 +10,7 @@ Interface web do sistema acadêmico ClínicaViva, desenvolvida para o curso Jove
 - `painel.html` — cadastro de pacientes, agendamento e consulta de registros.
 - `admin.html` — gestão de clínicas, médicos, especialidades e associações médico-especialidade.
 - `styles.css` — estilos compartilhados.
-- `script.js` — validação do formulário demonstrativo.
+- `script.js` — validação do formulário demonstrativo.\n- `validation.js` — validações compartilhadas de CPF, CNPJ, CRM, telefone, nome e datas.
 - `supabase.js` — cliente público do Supabase e verificação do perfil da sessão.
 - `login.js`, `painel.js`, `admin.js` — lógica das respectivas áreas.
 
@@ -21,7 +21,7 @@ O login aceita usuários com `app_metadata.role` igual a `admin` ou `recepcao`. 
 - **admin:** pode acessar a área administrativa e executar operações autorizadas pelas políticas RLS.
 - **recepcao:** pode usar o painel de pacientes e consultas, mas não pode acessar a administração estrutural.
 
-A área administrativa permite cadastrar, editar, consultar e excluir clínicas, médicos e especialidades, além de associar/desassociar médicos e especialidades. O banco bloqueia exclusões que violem vínculos existentes. Na tabela de médicos, a Data API libera à equipe somente identificador, nome e CRM para leitura; CPF, telefone e e-mail não são expostos à recepção. A edição pela interface altera nome e CRM, enquanto os dados pessoais são omitidos das listagens.
+A área administrativa permite cadastrar, editar, consultar e excluir clínicas, médicos e especialidades, além de associar/desassociar médicos e especialidades. O frontend valida os dígitos verificadores de CPF/CNPJ, o formato CRM-UF-número, nomes e telefones antes do envio. Essas verificações evitam erros de digitação, mas não comprovam a identidade da pessoa nem a situação do registro profissional. O banco bloqueia exclusões que violem vínculos existentes. Na tabela de médicos, a Data API libera à equipe somente identificador, nome e CRM para leitura; CPF, telefone e e-mail não são expostos à recepção. A edição pela interface altera nome e CRM, enquanto os dados pessoais são omitidos das listagens.
 
 A criação de usuários e a alteração de cargos não são disponibilizadas como cadastro público. A Edge Function de gerenciamento de cargos exige JWT de um administrador autenticado. Não coloque chaves secretas ou de serviço em arquivos desta pasta.
 
@@ -44,4 +44,4 @@ O formulário `cadastro.html` é independente do backend e serve apenas como dem
 
 ## Verificação
 
-O código foi revisado e as configurações principais do banco foram conferidas no Supabase. A autenticação foi informada como funcional pelo usuário. Os fluxos de CRUD, permissões de recepção, acessibilidade com tecnologias assistivas e aparência em larguras diferentes ainda precisam de teste manual no navegador.
+O código e as configurações principais do banco foram revisados. O usuário confirmou um cadastro de médico pela interface e a gravação correspondente foi conferida na tabela `medico`; o CRM desse registro de teste não segue o formato esperado, motivo pelo qual a validação foi reforçada. Uma solicitação de consulta do portal do paciente também foi conferida no banco. A responsividade das tabelas recebeu correção de CSS.\n\nAinda precisam de teste manual no navegador: edição e exclusão dos cadastros, vínculos médico-especialidade, fluxo completo da recepção, validação dos campos em tempo real, navegação por teclado/leitor de tela e visualização em larguras diferentes. As alterações estão na branch de desenvolvimento e não foram publicadas em `gh-pages`.
