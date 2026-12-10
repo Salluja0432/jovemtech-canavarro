@@ -1,4 +1,5 @@
 import { supabase, requireStaff, showMessage } from "./supabase.js";
+import { onlyDigits, isCpfValid, isCnpjValid, isCrmValid, isFullNameValid, isPhoneValid, validateFields } from "./validation.js";
 
 const access = await requireStaff();
 if (!access) throw new Error("Acesso não autorizado.");
@@ -22,7 +23,7 @@ const resources = {
     label: "clínica",
     successCreate: "Clínica cadastrada.",
     successUpdate: "Clínica atualizada.",
-    normalize: (field, value) => field === "cnpj" ? value.replace(/\D/g, "") : value
+    normalize: (field, value) => field === "cnpj" ? onlyDigits(value) : value
   },
   doctor: {
     table: "medico",
@@ -35,7 +36,7 @@ const resources = {
     label: "médico",
     successCreate: "Médico cadastrado.",
     successUpdate: "Médico atualizado.",
-    normalize: (field, value) => field === "cpf" ? value.replace(/\D/g, "") : value
+    normalize: (field, value) => field === "cpf" ? onlyDigits(value) : field === "crm" ? value.trim().toUpperCase().replace(/\s+/g, "") : value
   },
   specialty: {
     table: "especialidade",
@@ -159,8 +160,23 @@ function beginEdit(config, row) {
 async function saveRecord(config, event) {
   event.preventDefault();
   const form = event.currentTarget;
-  const button = form.querySelector('button[type="submit"]');
   const message = document.querySelector("#" + config.feedbackId);
+  const rules = config.label === "clínica"
+    ? [["cnpj", isCnpjValid, "Informe um CNPJ numérico válido, com 14 dígitos verificadores corretos."]]
+    : config.label === "médico"
+      ? [
+          ["nome", isFullNameValid, "Informe nome e sobrenome, usando letras."],
+          ["cpf", isCpfValid, "Informe um CPF válido, com 11 dígitos verificadores corretos."],
+          ["crm", isCrmValid, "Use o formato CRM-UF-NÚMERO, por exemplo CRM-SE-12345."],
+          ["telefone", (value) => !value.trim() || isPhoneValid(value), "Informe um telefone com 8 a 15 números."]
+        ]
+      : [];
+  if (!validateFields(form, rules)) {
+    showMessage(message, "Revise os campos destacados antes de salvar.", true);
+    return;
+  }
+
+  const button = form.querySelector('button[type="submit"]');
   button.disabled = true;
   showMessage(message, "Salvando...");
 
@@ -304,7 +320,9 @@ async function refresh() {
 }
 
 Object.values(resources).forEach((config) => {
-  document.querySelector("#" + config.formId).addEventListener("submit", (event) => saveRecord(config, event));
+  const form = document.querySelector("#" + config.formId);
+  form.addEventListener("input", (event) => event.target.setCustomValidity(""));
+  form.addEventListener("submit", (event) => saveRecord(config, event));
   document.querySelector("#" + config.cancelId).addEventListener("click", () => {
     resetEdit(config);
     showMessage(document.querySelector("#" + config.feedbackId), "Edição cancelada.");
