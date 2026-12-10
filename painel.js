@@ -1,4 +1,5 @@
 import { supabase, requireStaff, showMessage } from "./supabase.js";
+import { isCpfValid, isFullNameValid, isPhoneValid, isDatePastOrToday, isDateTodayOrLater, validateFields } from "./validation.js";
 
 const access = await requireStaff();
 if (!access) throw new Error("Acesso não autorizado.");
@@ -169,33 +170,60 @@ async function loadAppointments() {
   appointmentList.append(table);
 }
 
+patientForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
+
 patientForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const valid = validateFields(patientForm, [
+    ["nome", isFullNameValid, "Informe nome e sobrenome, usando letras."],
+    ["cpf", isCpfValid, "Informe um CPF válido, com 11 dígitos verificadores corretos."],
+    ["telefone", (value) => !value.trim() || isPhoneValid(value), "Informe um telefone com 8 a 15 números."],
+    ["dt_nascimento", (value) => !value || isDatePastOrToday(value), "A data de nascimento não pode estar no futuro."]
+  ]);
+  if (!valid) {
+    showMessage(patientFeedback, "Revise os campos destacados antes de salvar.", true);
+    return;
+  }
+
   const button = patientForm.querySelector('button[type="submit"]');
   button.disabled = true;
   showMessage(patientFeedback, "Salvando paciente...");
 
-  const payload = {
-    cpf: patientForm.elements.cpf.value.replace(/\D/g, ""),
-    nome: patientForm.elements.nome.value.trim(),
-    dt_nascimento: patientForm.elements.dt_nascimento.value || null,
-    telefone: patientForm.elements.telefone.value.trim() || null,
-    email: patientForm.elements.email.value.trim() || null
-  };
+  try {
+    const payload = {
+      cpf: patientForm.elements.cpf.value.replace(/\D/g, ""),
+      nome: patientForm.elements.nome.value.trim().replace(/\s+/g, " "),
+      dt_nascimento: patientForm.elements.dt_nascimento.value || null,
+      telefone: patientForm.elements.telefone.value.trim() || null,
+      email: patientForm.elements.email.value.trim() || null
+    };
 
-  const { error } = await supabase.from("paciente").insert(payload);
-  if (error) {
-    const message = error.code === "23505"
-      ? "Já existe um paciente cadastrado com esse CPF."
-      : "Não foi possível salvar. Confira os campos e as permissões.";
-    showMessage(patientFeedback, message, true);
-  } else {
+    const { error } = await supabase.from("paciente").insert(payload);
+    if (error) {
+      const message = error.code === "23505"
+        ? "Já existe um paciente cadastrado com esse CPF."
+        : error.code === "42501"
+          ? "A operação foi bloqueada pelas permissões do banco."
+          : "Não foi possível salvar. Confira os campos, a conexão e as permissões.";
+      throw new Error(message);
+    }
     patientForm.reset();
     showMessage(patientFeedback, "Paciente cadastrado com sucesso.");
-    await refresh();
+    try {
+      await refresh();
+    } catch (refreshError) {
+      console.error("Paciente salvo, mas o painel não foi atualizado:", refreshError);
+      showMessage(patientFeedback, "Paciente salvo, mas a listagem não foi atualizada. Recarregue a página.", true);
+    }
+  } catch (error) {
+    console.error("Falha ao salvar paciente:", error);
+    showMessage(patientFeedback, error.message || "Não foi possível salvar o paciente.", true);
+  } finally {
+    button.disabled = false;
   }
-  button.disabled = false;
 });
+
+appointmentForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
 
 appointmentForm.addEventListener("submit", async (event) => {
   event.preventDefault();
