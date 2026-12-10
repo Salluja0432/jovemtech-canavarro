@@ -1,4 +1,5 @@
 import { supabase, showMessage } from "./supabase.js";
+import { isCpfValid, isFullNameValid, isPhoneValid, isDatePastOrToday, isDateTodayOrLater, validateFields } from "./validation.js";
 
 const feedback = document.querySelector("#patient-feedback");
 const profileSetup = document.querySelector("#profile-setup");
@@ -131,8 +132,19 @@ async function loadAppointments() {
   appointmentsTarget.append(table);
 }
 
+profileForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
+
 profileForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!validateFields(profileForm, [
+    ["nome", isFullNameValid, "Informe nome e sobrenome, usando letras."],
+    ["cpf", isCpfValid, "Informe um CPF válido, com 11 dígitos verificadores corretos."],
+    ["telefone", (value) => !value.trim() || isPhoneValid(value), "Informe um telefone com 8 a 15 números."],
+    ["dt_nascimento", isDatePastOrToday, "Informe uma data de nascimento válida, que não esteja no futuro."]
+  ])) {
+    showMessage(document.querySelector("#profile-feedback"), "Revise os campos destacados antes de salvar.", true);
+    return;
+  }
   const button = profileForm.querySelector('button[type="submit"]');
   button.disabled = true;
   const profileFeedback = document.querySelector("#profile-feedback");
@@ -164,8 +176,14 @@ profileForm.addEventListener("submit", async (event) => {
   }
 });
 
+bookingForm.addEventListener("input", (event) => event.target.setCustomValidity(""));
+
 bookingForm.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!validateFields(bookingForm, [["data_consulta", isDateTodayOrLater, "A data da consulta deve ser hoje ou uma data futura."]])) {
+    showMessage(document.querySelector("#booking-feedback"), "Escolha uma data válida para a consulta.", true);
+    return;
+  }
   const button = bookingForm.querySelector('button[type="submit"]');
   button.disabled = true;
   const bookingFeedback = document.querySelector("#booking-feedback");
