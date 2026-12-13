@@ -1,0 +1,1576 @@
+AUDITORIA LOCAL — PACOTE DEMODAY CLÍNICAVIVA
+Data da execução: 2026-12-13T14:37:17.864437
+Pasta analisada: C:\Users\Archie\Downloads\files3
+MODO: SOMENTE LEITURA
+===========================================================================
+
+1. INVENTÁRIO DOS 11 CAMINHOS
+
+[ENCONTRADO] Roteiro_Oral_ClinicaViva.md
+Tamanho: 4949 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 6f197ded35931f90ab52efd8c3560257395b6bab0ee8507780a4e0174f0f97ca
+
+[ENCONTRADO] DemoDay_ClinicaViva_2026(1).pdf
+Tamanho: 264281 bytes
+Modificado: 2026-12-13 13:50:41
+SHA256: 551ee58e4e443fd0a8d94a33d7e441e5a871645511b6403546043b16821495cc
+
+[ENCONTRADO] DemoDay_ClinicaViva_2026(1).pptx
+Tamanho: 219322 bytes
+Modificado: 2026-12-13 13:50:35
+SHA256: 5889c9e2d350f25133860059a5d64e82f30c9141b00ad14f8df1347f89986240
+
+[ENCONTRADO] Fontes_e_Evidencias(1).md
+Tamanho: 5249 bytes
+Modificado: 2026-12-13 13:50:35
+SHA256: 32d67541b8227958412bcd207674858d1b60c1b0fc394c62f5f04994c1ce913b
+
+[ENCONTRADO] Perguntas_Banca_ClinicaViva(1).md
+Tamanho: 6017 bytes
+Modificado: 2026-12-13 13:50:35
+SHA256: 07d0c416b02310553a641cdce13ad39c0c264f78d7fb465691c27b0c35d8f1e5
+
+[ENCONTRADO] Roteiro_Oral_ClinicaViva(1).md
+Tamanho: 4949 bytes
+Modificado: 2026-12-13 13:50:35
+SHA256: 6f197ded35931f90ab52efd8c3560257395b6bab0ee8507780a4e0174f0f97ca
+
+[ENCONTRADO] DemoDay_ClinicaViva_2026.pdf
+Tamanho: 264281 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 551ee58e4e443fd0a8d94a33d7e441e5a871645511b6403546043b16821495cc
+
+[ENCONTRADO] DemoDay_ClinicaViva_2026.pptx
+Tamanho: 219322 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 5889c9e2d350f25133860059a5d64e82f30c9141b00ad14f8df1347f89986240
+
+[ENCONTRADO] DemoDay_ClinicaViva_2026.zip
+Tamanho: 345939 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 0a313e83d0fd0dad801d5af1ae53e3bdf81c86b454eb6cbb6cce0cf00d34109b
+
+[ENCONTRADO] Fontes_e_Evidencias.md
+Tamanho: 5249 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 32d67541b8227958412bcd207674858d1b60c1b0fc394c62f5f04994c1ce913b
+
+[ENCONTRADO] Perguntas_Banca_ClinicaViva.md
+Tamanho: 6017 bytes
+Modificado: 2026-12-13 16:55:40
+SHA256: 07d0c416b02310553a641cdce13ad39c0c264f78d7fb465691c27b0c35d8f1e5
+
+
+2. COMPARAÇÃO DE ARQUIVOS IDÊNTICOS
+MESMO CONTEÚDO: Roteiro_Oral_ClinicaViva.md | Roteiro_Oral_ClinicaViva(1).md
+MESMO CONTEÚDO: DemoDay_ClinicaViva_2026(1).pdf | DemoDay_ClinicaViva_2026.pdf
+MESMO CONTEÚDO: DemoDay_ClinicaViva_2026(1).pptx | DemoDay_ClinicaViva_2026.pptx
+MESMO CONTEÚDO: Fontes_e_Evidencias(1).md | Fontes_e_Evidencias.md
+MESMO CONTEÚDO: Perguntas_Banca_ClinicaViva(1).md | Perguntas_Banca_ClinicaViva.md
+
+
+3. EXTRAÇÃO DOS DOCUMENTOS
+
+===========================================================================
+ARQUIVO: Roteiro_Oral_ClinicaViva.md
+===========================================================================
+# Roteiro oral — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Duração-alvo:** 5 minutos (cerca de 427 palavras: ~3:20 de fala a ~130 palavras/minuto, mais pausas, trocas de apresentador e tempo para apontar elementos dos slides, totalizando cerca de 4:30–4:45; estimativa, a confirmar com cronômetro no ensaio).
+
+**Como usar:** o texto está em nome da equipe ("nós"). Não há informação sobre a divisão individual das tarefas do projeto, então o roteiro **não atribui atividades** a ninguém. A coluna "Sugestão de quem fala" é só uma divisão de turnos de fala (na ordem em que os nomes aparecem na capa) e pode ser trocada livremente pelo grupo.
+
+Se algo der errado com a internet ou o projetor, o roteiro funciona sem demonstração ao vivo; o PowerPoint e o PDF não dependem de conexão.
+
+---
+
+## Slide 1 — Capa
+**Tempo:** 0:00 – 0:20  
+**Sugestão de quem fala:** Artur
+
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+
+## Slide 2 — Nossa trajetória no Jovem Tech
+**Tempo:** 0:20 – 1:05  
+**Sugestão de quem fala:** Artur
+
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+
+## Slide 3 — Competências desenvolvidas
+**Tempo:** 1:05 – 1:40  
+**Sugestão de quem fala:** Hannah
+
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+
+## Slide 4 — Da aprendizagem a um problema
+**Tempo:** 1:40 – 2:20  
+**Sugestão de quem fala:** Hannah
+
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+
+## Slide 5 — Conheça a ClínicaViva
+**Tempo:** 2:20 – 2:50  
+**Sugestão de quem fala:** João Gabriel
+
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+
+## Slide 6 — Como construímos
+**Tempo:** 2:50 – 3:35  
+**Sugestão de quem fala:** João Gabriel
+
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+
+## Slide 7 — Resultados e próximos passos
+**Tempo:** 3:35 – 4:15  
+**Sugestão de quem fala:** Jhonatas
+
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+
+## Slide 8 — Encerramento
+**Tempo:** 4:15 – 4:40  
+**Sugestão de quem fala:** Jhonatas
+
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+
+---
+
+## Dicas de ensaio
+
+- Cronometrem: o limite de 5 minutos é rigoroso. Se passar de 4:50, cortem a última frase dos slides 3 e 6.
+- Passem a palavra olhando para o próximo integrante (ex.: "Hannah, conta como isso virou competência.").
+- Não leiam os slides: eles têm pouco texto de propósito.
+- Se perguntarem de demonstração ao vivo, o endereço está no slide 5. Evitem prometer funcionalidades que não estejam no slide 7.
+
+
+===========================================================================
+ARQUIVO: DemoDay_ClinicaViva_2026(1).pdf
+===========================================================================
+TOTAL DE PÁGINAS: 8
+
+--- PÁGINA 1 ---
+Jovem Tech: do 
+aprendizado à prática
+PROGRAMA JOVEM TECH
+Demo Day 2026  ·  Squad ClínicaViva
+Artur Canavarro, Hannah Caldas,
+João Gabriel e Jhonatas Santos
+Caju Hub  ·  14 de dezembro de 2026
+
+
+--- PÁGINA 2 ---
+Nossa trajetória no Jovem Tech
+1
+Mentalidade 
+tech e design
+Módulo 1: 
+problema, persona e 
+protótipo
+2
+Pensamento 
+computacional
+Módulo 2: lógica, Git 
+e JavaScript
+3
+Objetos e 
+TypeScript
+Módulo 3: atividade 
+do Space Invaders
+4
+Banco de dados
+Módulo 4: 
+modelagem, chaves 
+e SQL
+5
+Front-End
+Módulo 5: HTML, 
+acessibilidade, CSS e 
+DOM
+6
+Aplicação 
+prática
+Construção da 
+ClínicaViva
+Cada etapa construiu a base da seguinte.
+2
+
+--- PÁGINA 3 ---
+Competências desenvolvidas
+Lógica e linguagens
+• Pensamento computacional 
+e lógica
+• JavaScript: vetores, matrizes 
+e funções
+• Orientação a objetos e 
+TypeScript
+Interfaces web
+• HTML semântico e 
+acessibilidade
+• CSS e construção de 
+interfaces
+• JavaScript no navegador: 
+DOM e eventos
+Dados e integração
+• Modelagem de dados e SQL
+• Banco de dados e Supabase
+• Integração de tecnologias
+Da lógica à interface e aos dados: competências que se complementam
+3
+
+--- PÁGINA 4 ---
+Da aprendizagem a um problema
+Informações de pacientes, médicos e 
+consultas dispersas ou controladas 
+manualmente tornam a rotina mais difícil de 
+organizar.
+Como no Vizinhança Resolve, partimos de um problema e de um público. Aqui, é 
+a necessidade que motivou a proposta, sem pesquisa de campo própria.
+Foco da organização
+Pacientes Consultas Médicos
+Quem consideramos
+Pacientes
+Pessoas atendidas pela clínica
+Profissionais da clínica
+Médicos e demais profissionais
+Equipe administrativa
+Quem organiza a rotina e os cadastros
+4
+
+--- PÁGINA 5 ---
+Conheça a ClínicaViva
+ClínicaViva
+Sistema web para organizar pacientes, médicos e 
+consultas.
+Aplicação em desenvolvimento
+salluja0432.github.io/jovemtech-canavarro
+Página inicial
+Apresentação da ClínicaViva
+Acesso
+Entrada na aplicação
+Área do paciente
+Interface voltada ao paciente
+Interface 
+administrativa
+Organização de pacientes, 
+médicos e consultas
+5
+
+--- PÁGINA 6 ---
+Como construímos
+Front-End
+HTML · CSS · JavaScript
+Estrutura das páginas, interfaces, 
+formulários e validações
+Supabase
+Backend
+Backend do projeto, com políticas 
+RLS para controle de acesso
+Banco de dados
+Modelo relacional
+7 tabelas organizadas com 
+conceitos de SQL
+A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em 
+revisão.
+6
+
+--- PÁGINA 7 ---
+Resultados e próximos passos
+O que construímos
+Uma aplicação web desenvolvida
+Interfaces para diferentes perfis
+Estrutura de dados organizada
+Integração com o Supabase (em validação)
+Conhecimentos do Jovem Tech aplicados
+Próximos passos
+Concluir testes de ponta a ponta
+Revisar fluxos e permissões (RLS)
+Aprimorar a experiência de uso
+Validar com usuários e profissionais
+Evoluir com base nos testes
+Estado atual: em desenvolvimento. Testes de integração e permissões ainda em conclusão.
+7
+
+--- PÁGINA 8 ---
+Aprendemos, experimentamos e 
+transformamos conhecimento em uma 
+solução.
+Jovem Tech  ·  Demo Day 2026
+Squad ClínicaViva
+Artur Canavarro  ·  Hannah Caldas  ·  João Gabriel  ·  Jhonatas Santos
+
+
+===========================================================================
+ARQUIVO: DemoDay_ClinicaViva_2026(1).pptx
+===========================================================================
+QUANTIDADE DE SLIDES: 8
+QUANTIDADE DE ARQUIVOS DE ANOTAÇÕES: 8
+
+--- SLIDE 1 ---
+Jovem Tech: do aprendizado à prática
+PROGRAMA JOVEM TECH
+Demo Day 2026 · Squad ClínicaViva
+Artur Canavarro, Hannah Caldas,
+João Gabriel e Jhonatas Santos
+Caju Hub · 14 de dezembro de 2026
+
+--- SLIDE 2 ---
+Nossa trajetória no Jovem Tech
+1
+Mentalidade tech e design
+Módulo 1: problema, persona e protótipo
+2
+Pensamento computacional
+Módulo 2: lógica, Git e JavaScript
+3
+Objetos e TypeScript
+Módulo 3: atividade do Space Invaders
+4
+Banco de dados
+Módulo 4: modelagem, chaves e SQL
+5
+Front-End
+Módulo 5: HTML, acessibilidade, CSS e DOM
+6
+Aplicação prática
+Construção da ClínicaViva
+Cada etapa construiu a base da seguinte.
+2
+
+--- SLIDE 3 ---
+Competências desenvolvidas
+Lógica e linguagens
+Pensamento computacional e lógica
+JavaScript: vetores, matrizes e funções
+Orientação a objetos e TypeScript
+Interfaces web
+HTML semântico e acessibilidade
+CSS e construção de interfaces
+JavaScript no navegador: DOM e eventos
+Dados e integração
+Modelagem de dados e SQL
+Banco de dados e Supabase
+Integração de tecnologias
+Da lógica à interface e aos dados: competências que se complementam
+3
+
+--- SLIDE 4 ---
+Da aprendizagem a um problema
+Informações de pacientes, médicos e consultas dispersas ou controladas manualmente tornam a rotina mais difícil de organizar.
+Como no Vizinhança Resolve, partimos de um problema e de um público. Aqui, é a necessidade que motivou a proposta, sem pesquisa de campo própria.
+Foco da organização
+Pacientes
+Consultas
+Médicos
+Quem consideramos
+Pacientes
+Pessoas atendidas pela clínica
+Profissionais da clínica
+Médicos e demais profissionais
+Equipe administrativa
+Quem organiza a rotina e os cadastros
+4
+
+--- SLIDE 5 ---
+Conheça a ClínicaViva
+ClínicaViva
+Sistema web para organizar pacientes, médicos e consultas.
+Aplicação em desenvolvimento
+salluja0432.github.io/jovemtech-canavarro
+Página inicial
+Apresentação da ClínicaViva
+Acesso
+Entrada na aplicação
+Área do paciente
+Interface voltada ao paciente
+Interface administrativa
+Organização de pacientes, médicos e consultas
+5
+
+--- SLIDE 6 ---
+Como construímos
+Front-End
+HTML · CSS · JavaScript
+Estrutura das páginas, interfaces, formulários e validações
+Supabase
+Backend
+Backend do projeto, com políticas RLS para controle de acesso
+Banco de dados
+Modelo relacional
+7 tabelas organizadas com conceitos de SQL
+A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão.
+6
+
+--- SLIDE 7 ---
+Resultados e próximos passos
+O que construímos
+Uma aplicação web desenvolvida
+Interfaces para diferentes perfis
+Estrutura de dados organizada
+Integração com o Supabase (em validação)
+Conhecimentos do Jovem Tech aplicados
+Próximos passos
+Concluir testes de ponta a ponta
+Revisar fluxos e permissões (RLS)
+Aprimorar a experiência de uso
+Validar com usuários e profissionais
+Evoluir com base nos testes
+Estado atual: em desenvolvimento. Testes de integração e permissões ainda em conclusão.
+7
+
+--- SLIDE 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução.
+Jovem Tech · Demo Day 2026
+Squad ClínicaViva
+Artur Canavarro · Hannah Caldas · João Gabriel · Jhonatas Santos
+
+--- ANOTAÇÕES 1 ---
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+1
+
+--- ANOTAÇÕES 2 ---
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+2
+
+--- ANOTAÇÕES 3 ---
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+3
+
+--- ANOTAÇÕES 4 ---
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+4
+
+--- ANOTAÇÕES 5 ---
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+5
+
+--- ANOTAÇÕES 6 ---
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+6
+
+--- ANOTAÇÕES 7 ---
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+7
+
+--- ANOTAÇÕES 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+8
+
+--- ESTRUTURA INTERNA RELEVANTE ---
+ppt/slideLayouts/slideLayout1.xml
+ppt/slideLayouts/_rels/slideLayout1.xml.rels
+ppt/slideLayouts/slideLayout2.xml
+ppt/slideLayouts/_rels/slideLayout2.xml.rels
+ppt/slideLayouts/slideLayout3.xml
+ppt/slideLayouts/_rels/slideLayout3.xml.rels
+ppt/slideLayouts/slideLayout4.xml
+ppt/slideLayouts/_rels/slideLayout4.xml.rels
+ppt/slideMasters/slideMaster1.xml
+ppt/slideMasters/_rels/slideMaster1.xml.rels
+ppt/notesMasters/notesMaster1.xml
+ppt/notesMasters/_rels/notesMaster1.xml.rels
+ppt/media/image-1-1.png
+ppt/media/image-1-2.png
+ppt/media/image-1-3.png
+ppt/media/image-1-4.png
+ppt/media/image-1-5.png
+ppt/media/image-2-1.png
+ppt/media/image-2-2.png
+ppt/media/image-2-3.png
+ppt/media/image-2-4.png
+ppt/media/image-2-5.png
+ppt/media/image-2-6.png
+ppt/media/image-3-1.png
+ppt/media/image-3-2.png
+ppt/media/image-3-3.png
+ppt/media/image-4-1.png
+ppt/media/image-4-2.png
+ppt/media/image-4-3.png
+ppt/media/image-5-1.png
+ppt/media/image-5-2.png
+ppt/media/image-5-3.png
+ppt/media/image-5-4.png
+ppt/media/image-5-5.png
+ppt/media/image-6-1.png
+ppt/media/image-6-2.png
+ppt/media/image-6-3.png
+ppt/media/image-6-4.png
+ppt/media/image-7-1.png
+ppt/media/image-7-2.png
+ppt/media/image-7-3.png
+ppt/media/image-7-4.png
+ppt/media/image-7-5.png
+ppt/media/image-7-6.png
+ppt/media/image-7-7.png
+ppt/media/image-7-8.png
+ppt/media/image-7-9.png
+ppt/media/image-7-10.png
+ppt/media/image-7-11.png
+ppt/media/image-7-12.png
+ppt/media/image-8-1.png
+
+===========================================================================
+ARQUIVO: Fontes_e_Evidencias(1).md
+===========================================================================
+# Fontes, evidências e limitações — ClínicaViva · Demo Day Jovem Tech 2026
+
+## Como este documento foi feito
+Todo o conteúdo veio de **dois briefings de texto** enviados nesta conversa. **Nenhum arquivo primário foi acessado:** não foram consultados repositórios, código, PDFs das aulas, banco de dados, o site publicado, o pitch ou o mapa de empatia do Vizinhança Resolve, nem o histórico de desenvolvimento. Por isso, **não houve auditoria** de nenhum desses materiais.
+
+## A. Confirmado por materiais ou código
+**Nenhum item.** Nenhuma fonte primária foi acessada nesta sessão.
+
+## B. Informado no briefing (não verificado de forma independente)
+- **Evento:** Demo Day Jovem Tech, 14/12/2026, 14h, Caju Hub; segunda equipe; 5 min + 3 min de perguntas; cinco critérios (máx. 25).
+- **Equipe:** Artur Canavarro, Hannah Caldas, João Gabriel e Jhonatas Santos (grafia conforme o briefing).
+- **Módulo 1:** Mentalidade Tech, Design e Prototipagem. Os materiais das aulas não foram recuperados; há dois documentos de atividades (Vizinhança Resolve Pitch e Persona/Mapa de Empatia). O pitch informa 12 respostas e média 5/5, validação inicial limitada. Persona: Cláudio, lojista, 37 anos, bairro Lamarão, Aracaju. Não afirmamos que os PDFs do módulo foram consultados.
+- **Módulo 2:** decomposição e pseudocódigo; variáveis, tipos, operadores, entrada/saída; Git e GitHub; vetores, matrizes e funções; strings, pesquisa, casos de teste e depuração.
+- **Módulo 3:** orientação a objetos, TypeScript, organização de código, atividade prática do Space Invaders.
+- **Módulo 4:** modelagem conceitual e lógica, entidades, relacionamentos, chaves, normalização, SQL, banco de dados e Supabase.
+- **Módulo 5:** HTML semântico, acessibilidade, CSS, formulários, JavaScript e DOM.
+- **ClínicaViva:** aplicação de gestão de clínica em desenvolvimento; Front-End (HTML, CSS, JavaScript), Supabase, banco relacional com sete tabelas, área do paciente, interface administrativa, políticas RLS; fluxo Front-End → Supabase → banco.
+- **Site:** https://salluja0432.github.io/jovemtech-canavarro/ (usado só como endereço informativo).
+
+## C. Não verificado ou não informado
+- Nomes e funções das sete tabelas.
+- Motivos reais da escolha do Supabase e do problema.
+- Divisão efetiva das tarefas e dificuldades pessoais dos integrantes.
+- Origem dos dados de teste (tratados como fictícios).
+- A restrição UNIQUE (médico, data, horário) citada no histórico: não confirmada no material disponível; **não foi incluída**.
+- A "Trilha Básica concluída", citada no primeiro briefing, não consta da descrição de módulos do segundo; **saiu dos slides** para evitar inconsistência. A equipe pode reincluí-la se confirmar.
+- Estado atual do site publicado e de suas funcionalidades.
+
+## D. Implementado, mas não integralmente testado
+- Interfaces (paciente e administrativa) e organização das informações.
+- Integração com o Supabase e uso de políticas RLS.
+- Formulário de cadastro com validações locais em JavaScript, tratado como demonstração local; não se afirma envio, armazenamento nem verificação de e-mail.
+- Ter políticas RLS não significa que permissões e cenários foram aprovados.
+
+## E. Limitações e pendências
+- Testes de integração e de ponta a ponta pendentes; revisão de fluxos e permissões pendente.
+- Sem validação com usuários ou profissionais de saúde; sem pesquisa de campo, estatísticas ou depoimentos para a ClínicaViva.
+- A apresentação **não afirma:** uso por clínica real, pacientes reais, prontidão para produção, segurança garantida ou fluxos validados.
+
+## Alterações desta revisão
+- **Slide 6:** frase substituída por "A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão", sincronizada com notas, roteiro, perguntas e este registro. Também retirada a menção a "autenticação" e à "separação de acessos" como fato.
+- **Slide 2:** reordenado pelos cinco módulos (1 a 5) mais a aplicação prática.
+- **Slides 3, 4, 5, 7:** ajustes de termos (POO/TypeScript, Vizinhança Resolve, "Acesso", integração "em validação").
+- **Roteiro:** reduzido de ~625 para ~427 palavras.
+- **Estrutura:** o briefing atual lista oito slides com ordem um pouco diferente da versão entregue (ex.: "Interface e experiência de uso"). Foi mantida a estrutura efetivamente entregue, com mudanças mínimas, pois não há capturas de tela reais.
+
+## Verificações técnicas (separadas)
+1. **Validação estrutural do arquivo:** executada com o validador do pacote (passou).
+2. **Inspeção da renderização:** os 8 slides foram renderizados via LibreOffice e conferidos visualmente (cortes, sobreposições, contraste, legibilidade do endereço no slide 5). O PDF vem dessa mesma renderização.
+3. **Abertura no Microsoft PowerPoint:** **não foi feita.** Abram o arquivo no PowerPoint e revisem antes do evento.
+- Proporção 16:9 (13,33" × 7,5"), 8 slides, notas do apresentador em todos, sem imagens externas, animações ou dependência de internet.
+- Estimativa de tempo: ~427 palavras ≈ 3:20 de fala + pausas ≈ 4:30–4:45. Confirmar com cronômetro.
+
+
+===========================================================================
+ARQUIVO: Perguntas_Banca_ClinicaViva(1).md
+===========================================================================
+# Perguntas prováveis da banca — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Regra de ouro:** respondam em nome da equipe, com respostas curtas (20–30 segundos) e honestas. Se não souberem ou não tiverem certeza, digam: *"Isso ainda precisamos confirmar"* ou *"Essa etapa ainda está em desenvolvimento"*. Isso é melhor do que arriscar um detalhe errado.
+
+Itens **[confirmem]** dependem de informações dos integrantes que não estão documentadas. Preencham com a experiência real do grupo, ou deixem como está.
+
+---
+
+## 1. Qual problema a ClínicaViva busca resolver?
+A organização de informações de pacientes, médicos e consultas. Quando elas ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. A proposta é organizar isso em uma aplicação web. É a necessidade que motivou a proposta; não fizemos pesquisa de campo para a ClínicaViva.
+
+## 2. Quem é o público-alvo?
+Pacientes, profissionais da clínica e equipe administrativa. É o público que consideramos; não temos estatísticas nem usuários reais.
+
+## 3. Por que escolheram esse problema?
+**[confirmem]** o motivo real dentro do grupo. Uma resposta segura: o cenário reúne o que estudamos no programa (dados relacionados, formulários, interfaces e controle de acesso).
+
+## 4. O que a ClínicaViva já tem construído?
+Uma interface web com página inicial, área do paciente e interface administrativa, organização de informações de pacientes, médicos e consultas, banco relacional com sete tabelas e integração com o Supabase. Está em desenvolvimento.
+
+## 5. Como está organizado o banco de dados?
+É um banco relacional com sete tabelas, resultado das atividades de modelagem do programa (entidades, atributos, relacionamentos, chaves e SQL). **[confirmem]** os nomes e funções das tabelas antes de citá-los; não estão confirmados neste material. Se perguntarem algo que não lembrem, digam que podem mostrar o modelo depois.
+
+## 6. Como o Front-End se integra ao Supabase?
+O Front-End (HTML, CSS e JavaScript) conversa com o Supabase, que fornece o backend e o banco de dados. O fluxo é Front-End → Supabase → banco relacional. **[confirmem]** detalhes técnicos de implementação antes de entrar neles. Importante: não dizemos que esse fluxo está totalmente validado; os testes de integração estão pendentes.
+
+## 7. O que é RLS e como vocês usam?
+RLS (Row Level Security) são políticas de segurança no banco que controlam quais linhas cada usuário pode acessar. A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão. Ter as políticas não significa que todos os cenários de acesso foram testados.
+
+## 8. A ClínicaViva é segura?
+Não afirmamos isso. Usamos políticas RLS, mas ainda precisamos concluir os testes e revisar as permissões. Segurança precisa ser validada continuamente.
+
+## 9. O que foi efetivamente testado?
+Ainda faltam os testes de integração e a revisão de permissões. **[confirmem]** quais verificações o grupo realmente fez (por exemplo, testes manuais das telas) e só citem essas. O formulário de cadastro tem validações locais em JavaScript e foi concebido como demonstração local; não afirmamos que os dados são enviados ou armazenados, nem que o e-mail é verificado, a menos que o grupo confirme que isso está implementado.
+
+## 10. Os dados usados são reais?
+Não. Os dados de demonstração são fictícios/de teste; não há pacientes reais. **[confirmem]** a origem dos dados de teste usados.
+
+## 11. Está pronta para uso em uma clínica?
+Não. É uma aplicação em desenvolvimento, criada como aplicação prática do aprendizado; nunca foi usada por uma clínica real nem validada por profissionais de saúde.
+
+## 12. Quais são as próximas etapas?
+Concluir testes de ponta a ponta, revisar fluxos e permissões, aprimorar a experiência de uso, validar com usuários e profissionais e evoluir a aplicação com base nos testes.
+
+## 13. Como pretendem validar a solução?
+Depois dos testes técnicos, apresentando a solução a usuários e profissionais para colher feedback. Hoje essa validação ainda não existe.
+
+## 14. O que vocês aprenderam na jornada Jovem Tech?
+Cinco módulos: (1) mentalidade tech, design e prototipagem, com o Vizinhança Resolve; (2) pensamento computacional e fundamentos de programação (lógica, Git e GitHub, vetores, matrizes, funções); (3) orientação a objetos e TypeScript; (4) banco de dados; (5) Front-End (HTML, acessibilidade, CSS, formulários, JavaScript e DOM). A ClínicaViva junta essas peças.
+
+## 15. O que foi o Vizinhança Resolve?
+Uma atividade do Módulo 1: identificamos um problema comunitário (como buracos e esgoto), construímos persona e mapa de empatia e propusemos uma solução digital para registrar ocorrências. Houve uma coleta inicial de opiniões (12 respostas, média 5/5), que é uma validação inicial limitada, sem representatividade ou prova de eficácia. Só citem isso se perguntarem.
+
+## 16. Como foi a divisão de tarefas?
+**[confirmem]**. A divisão de falas na apresentação é só uma sugestão; o material não registra quem fez cada parte do projeto. Respondam com a divisão real do grupo.
+
+## 17. Quais foram as dificuldades técnicas?
+**[confirmem]** com a experiência real do grupo. Não inventem episódios. Se preferirem uma resposta segura: integrar as várias peças (interface, dados e controle de acesso) e concluir os testes de integração e permissões.
+
+## 18. Por que usaram o Supabase?
+**[confirmem]** o motivo real. O que é seguro dizer: ele foi parte do conteúdo de banco de dados do programa e oferece backend e banco relacional para a aplicação. Não afirmem outros motivos sem confirmação.
+
+## 19. Qual foi a contribuição do programa para a equipe?
+Deu a base para sair da ideia e do protótipo até uma aplicação: problema e público, lógica, banco de dados e interface. **[confirmem]** se querem acrescentar impressões pessoais.
+
+
+===========================================================================
+ARQUIVO: Roteiro_Oral_ClinicaViva(1).md
+===========================================================================
+# Roteiro oral — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Duração-alvo:** 5 minutos (cerca de 427 palavras: ~3:20 de fala a ~130 palavras/minuto, mais pausas, trocas de apresentador e tempo para apontar elementos dos slides, totalizando cerca de 4:30–4:45; estimativa, a confirmar com cronômetro no ensaio).
+
+**Como usar:** o texto está em nome da equipe ("nós"). Não há informação sobre a divisão individual das tarefas do projeto, então o roteiro **não atribui atividades** a ninguém. A coluna "Sugestão de quem fala" é só uma divisão de turnos de fala (na ordem em que os nomes aparecem na capa) e pode ser trocada livremente pelo grupo.
+
+Se algo der errado com a internet ou o projetor, o roteiro funciona sem demonstração ao vivo; o PowerPoint e o PDF não dependem de conexão.
+
+---
+
+## Slide 1 — Capa
+**Tempo:** 0:00 – 0:20  
+**Sugestão de quem fala:** Artur
+
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+
+## Slide 2 — Nossa trajetória no Jovem Tech
+**Tempo:** 0:20 – 1:05  
+**Sugestão de quem fala:** Artur
+
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+
+## Slide 3 — Competências desenvolvidas
+**Tempo:** 1:05 – 1:40  
+**Sugestão de quem fala:** Hannah
+
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+
+## Slide 4 — Da aprendizagem a um problema
+**Tempo:** 1:40 – 2:20  
+**Sugestão de quem fala:** Hannah
+
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+
+## Slide 5 — Conheça a ClínicaViva
+**Tempo:** 2:20 – 2:50  
+**Sugestão de quem fala:** João Gabriel
+
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+
+## Slide 6 — Como construímos
+**Tempo:** 2:50 – 3:35  
+**Sugestão de quem fala:** João Gabriel
+
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+
+## Slide 7 — Resultados e próximos passos
+**Tempo:** 3:35 – 4:15  
+**Sugestão de quem fala:** Jhonatas
+
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+
+## Slide 8 — Encerramento
+**Tempo:** 4:15 – 4:40  
+**Sugestão de quem fala:** Jhonatas
+
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+
+---
+
+## Dicas de ensaio
+
+- Cronometrem: o limite de 5 minutos é rigoroso. Se passar de 4:50, cortem a última frase dos slides 3 e 6.
+- Passem a palavra olhando para o próximo integrante (ex.: "Hannah, conta como isso virou competência.").
+- Não leiam os slides: eles têm pouco texto de propósito.
+- Se perguntarem de demonstração ao vivo, o endereço está no slide 5. Evitem prometer funcionalidades que não estejam no slide 7.
+
+
+===========================================================================
+ARQUIVO: DemoDay_ClinicaViva_2026.pdf
+===========================================================================
+TOTAL DE PÁGINAS: 8
+
+--- PÁGINA 1 ---
+Jovem Tech: do 
+aprendizado à prática
+PROGRAMA JOVEM TECH
+Demo Day 2026  ·  Squad ClínicaViva
+Artur Canavarro, Hannah Caldas,
+João Gabriel e Jhonatas Santos
+Caju Hub  ·  14 de dezembro de 2026
+
+
+--- PÁGINA 2 ---
+Nossa trajetória no Jovem Tech
+1
+Mentalidade 
+tech e design
+Módulo 1: 
+problema, persona e 
+protótipo
+2
+Pensamento 
+computacional
+Módulo 2: lógica, Git 
+e JavaScript
+3
+Objetos e 
+TypeScript
+Módulo 3: atividade 
+do Space Invaders
+4
+Banco de dados
+Módulo 4: 
+modelagem, chaves 
+e SQL
+5
+Front-End
+Módulo 5: HTML, 
+acessibilidade, CSS e 
+DOM
+6
+Aplicação 
+prática
+Construção da 
+ClínicaViva
+Cada etapa construiu a base da seguinte.
+2
+
+--- PÁGINA 3 ---
+Competências desenvolvidas
+Lógica e linguagens
+• Pensamento computacional 
+e lógica
+• JavaScript: vetores, matrizes 
+e funções
+• Orientação a objetos e 
+TypeScript
+Interfaces web
+• HTML semântico e 
+acessibilidade
+• CSS e construção de 
+interfaces
+• JavaScript no navegador: 
+DOM e eventos
+Dados e integração
+• Modelagem de dados e SQL
+• Banco de dados e Supabase
+• Integração de tecnologias
+Da lógica à interface e aos dados: competências que se complementam
+3
+
+--- PÁGINA 4 ---
+Da aprendizagem a um problema
+Informações de pacientes, médicos e 
+consultas dispersas ou controladas 
+manualmente tornam a rotina mais difícil de 
+organizar.
+Como no Vizinhança Resolve, partimos de um problema e de um público. Aqui, é 
+a necessidade que motivou a proposta, sem pesquisa de campo própria.
+Foco da organização
+Pacientes Consultas Médicos
+Quem consideramos
+Pacientes
+Pessoas atendidas pela clínica
+Profissionais da clínica
+Médicos e demais profissionais
+Equipe administrativa
+Quem organiza a rotina e os cadastros
+4
+
+--- PÁGINA 5 ---
+Conheça a ClínicaViva
+ClínicaViva
+Sistema web para organizar pacientes, médicos e 
+consultas.
+Aplicação em desenvolvimento
+salluja0432.github.io/jovemtech-canavarro
+Página inicial
+Apresentação da ClínicaViva
+Acesso
+Entrada na aplicação
+Área do paciente
+Interface voltada ao paciente
+Interface 
+administrativa
+Organização de pacientes, 
+médicos e consultas
+5
+
+--- PÁGINA 6 ---
+Como construímos
+Front-End
+HTML · CSS · JavaScript
+Estrutura das páginas, interfaces, 
+formulários e validações
+Supabase
+Backend
+Backend do projeto, com políticas 
+RLS para controle de acesso
+Banco de dados
+Modelo relacional
+7 tabelas organizadas com 
+conceitos de SQL
+A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em 
+revisão.
+6
+
+--- PÁGINA 7 ---
+Resultados e próximos passos
+O que construímos
+Uma aplicação web desenvolvida
+Interfaces para diferentes perfis
+Estrutura de dados organizada
+Integração com o Supabase (em validação)
+Conhecimentos do Jovem Tech aplicados
+Próximos passos
+Concluir testes de ponta a ponta
+Revisar fluxos e permissões (RLS)
+Aprimorar a experiência de uso
+Validar com usuários e profissionais
+Evoluir com base nos testes
+Estado atual: em desenvolvimento. Testes de integração e permissões ainda em conclusão.
+7
+
+--- PÁGINA 8 ---
+Aprendemos, experimentamos e 
+transformamos conhecimento em uma 
+solução.
+Jovem Tech  ·  Demo Day 2026
+Squad ClínicaViva
+Artur Canavarro  ·  Hannah Caldas  ·  João Gabriel  ·  Jhonatas Santos
+
+
+===========================================================================
+ARQUIVO: DemoDay_ClinicaViva_2026.pptx
+===========================================================================
+QUANTIDADE DE SLIDES: 8
+QUANTIDADE DE ARQUIVOS DE ANOTAÇÕES: 8
+
+--- SLIDE 1 ---
+Jovem Tech: do aprendizado à prática
+PROGRAMA JOVEM TECH
+Demo Day 2026 · Squad ClínicaViva
+Artur Canavarro, Hannah Caldas,
+João Gabriel e Jhonatas Santos
+Caju Hub · 14 de dezembro de 2026
+
+--- SLIDE 2 ---
+Nossa trajetória no Jovem Tech
+1
+Mentalidade tech e design
+Módulo 1: problema, persona e protótipo
+2
+Pensamento computacional
+Módulo 2: lógica, Git e JavaScript
+3
+Objetos e TypeScript
+Módulo 3: atividade do Space Invaders
+4
+Banco de dados
+Módulo 4: modelagem, chaves e SQL
+5
+Front-End
+Módulo 5: HTML, acessibilidade, CSS e DOM
+6
+Aplicação prática
+Construção da ClínicaViva
+Cada etapa construiu a base da seguinte.
+2
+
+--- SLIDE 3 ---
+Competências desenvolvidas
+Lógica e linguagens
+Pensamento computacional e lógica
+JavaScript: vetores, matrizes e funções
+Orientação a objetos e TypeScript
+Interfaces web
+HTML semântico e acessibilidade
+CSS e construção de interfaces
+JavaScript no navegador: DOM e eventos
+Dados e integração
+Modelagem de dados e SQL
+Banco de dados e Supabase
+Integração de tecnologias
+Da lógica à interface e aos dados: competências que se complementam
+3
+
+--- SLIDE 4 ---
+Da aprendizagem a um problema
+Informações de pacientes, médicos e consultas dispersas ou controladas manualmente tornam a rotina mais difícil de organizar.
+Como no Vizinhança Resolve, partimos de um problema e de um público. Aqui, é a necessidade que motivou a proposta, sem pesquisa de campo própria.
+Foco da organização
+Pacientes
+Consultas
+Médicos
+Quem consideramos
+Pacientes
+Pessoas atendidas pela clínica
+Profissionais da clínica
+Médicos e demais profissionais
+Equipe administrativa
+Quem organiza a rotina e os cadastros
+4
+
+--- SLIDE 5 ---
+Conheça a ClínicaViva
+ClínicaViva
+Sistema web para organizar pacientes, médicos e consultas.
+Aplicação em desenvolvimento
+salluja0432.github.io/jovemtech-canavarro
+Página inicial
+Apresentação da ClínicaViva
+Acesso
+Entrada na aplicação
+Área do paciente
+Interface voltada ao paciente
+Interface administrativa
+Organização de pacientes, médicos e consultas
+5
+
+--- SLIDE 6 ---
+Como construímos
+Front-End
+HTML · CSS · JavaScript
+Estrutura das páginas, interfaces, formulários e validações
+Supabase
+Backend
+Backend do projeto, com políticas RLS para controle de acesso
+Banco de dados
+Modelo relacional
+7 tabelas organizadas com conceitos de SQL
+A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão.
+6
+
+--- SLIDE 7 ---
+Resultados e próximos passos
+O que construímos
+Uma aplicação web desenvolvida
+Interfaces para diferentes perfis
+Estrutura de dados organizada
+Integração com o Supabase (em validação)
+Conhecimentos do Jovem Tech aplicados
+Próximos passos
+Concluir testes de ponta a ponta
+Revisar fluxos e permissões (RLS)
+Aprimorar a experiência de uso
+Validar com usuários e profissionais
+Evoluir com base nos testes
+Estado atual: em desenvolvimento. Testes de integração e permissões ainda em conclusão.
+7
+
+--- SLIDE 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução.
+Jovem Tech · Demo Day 2026
+Squad ClínicaViva
+Artur Canavarro · Hannah Caldas · João Gabriel · Jhonatas Santos
+
+--- ANOTAÇÕES 1 ---
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+1
+
+--- ANOTAÇÕES 2 ---
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+2
+
+--- ANOTAÇÕES 3 ---
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+3
+
+--- ANOTAÇÕES 4 ---
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+4
+
+--- ANOTAÇÕES 5 ---
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+5
+
+--- ANOTAÇÕES 6 ---
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+6
+
+--- ANOTAÇÕES 7 ---
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+7
+
+--- ANOTAÇÕES 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+8
+
+--- ESTRUTURA INTERNA RELEVANTE ---
+ppt/slideLayouts/slideLayout1.xml
+ppt/slideLayouts/_rels/slideLayout1.xml.rels
+ppt/slideLayouts/slideLayout2.xml
+ppt/slideLayouts/_rels/slideLayout2.xml.rels
+ppt/slideLayouts/slideLayout3.xml
+ppt/slideLayouts/_rels/slideLayout3.xml.rels
+ppt/slideLayouts/slideLayout4.xml
+ppt/slideLayouts/_rels/slideLayout4.xml.rels
+ppt/slideMasters/slideMaster1.xml
+ppt/slideMasters/_rels/slideMaster1.xml.rels
+ppt/notesMasters/notesMaster1.xml
+ppt/notesMasters/_rels/notesMaster1.xml.rels
+ppt/media/image-1-1.png
+ppt/media/image-1-2.png
+ppt/media/image-1-3.png
+ppt/media/image-1-4.png
+ppt/media/image-1-5.png
+ppt/media/image-2-1.png
+ppt/media/image-2-2.png
+ppt/media/image-2-3.png
+ppt/media/image-2-4.png
+ppt/media/image-2-5.png
+ppt/media/image-2-6.png
+ppt/media/image-3-1.png
+ppt/media/image-3-2.png
+ppt/media/image-3-3.png
+ppt/media/image-4-1.png
+ppt/media/image-4-2.png
+ppt/media/image-4-3.png
+ppt/media/image-5-1.png
+ppt/media/image-5-2.png
+ppt/media/image-5-3.png
+ppt/media/image-5-4.png
+ppt/media/image-5-5.png
+ppt/media/image-6-1.png
+ppt/media/image-6-2.png
+ppt/media/image-6-3.png
+ppt/media/image-6-4.png
+ppt/media/image-7-1.png
+ppt/media/image-7-2.png
+ppt/media/image-7-3.png
+ppt/media/image-7-4.png
+ppt/media/image-7-5.png
+ppt/media/image-7-6.png
+ppt/media/image-7-7.png
+ppt/media/image-7-8.png
+ppt/media/image-7-9.png
+ppt/media/image-7-10.png
+ppt/media/image-7-11.png
+ppt/media/image-7-12.png
+ppt/media/image-8-1.png
+
+===========================================================================
+ARQUIVO: DemoDay_ClinicaViva_2026.zip
+===========================================================================
+TOTAL DE ITENS NO ZIP: 5
+
+ARQUIVO: DemoDay_ClinicaViva_2026.pptx
+TAMANHO: 219322 bytes
+SHA256: 5889c9e2d350f25133860059a5d64e82f30c9141b00ad14f8df1347f89986240
+[PPTX INTERNO]
+SLIDES INTERNOS: 8
+
+--- SLIDE 1 ---
+Jovem Tech: do aprendizado à prática
+PROGRAMA JOVEM TECH
+Demo Day 2026 · Squad ClínicaViva
+Artur Canavarro, Hannah Caldas,
+João Gabriel e Jhonatas Santos
+Caju Hub · 14 de dezembro de 2026
+
+--- SLIDE 2 ---
+Nossa trajetória no Jovem Tech
+1
+Mentalidade tech e design
+Módulo 1: problema, persona e protótipo
+2
+Pensamento computacional
+Módulo 2: lógica, Git e JavaScript
+3
+Objetos e TypeScript
+Módulo 3: atividade do Space Invaders
+4
+Banco de dados
+Módulo 4: modelagem, chaves e SQL
+5
+Front-End
+Módulo 5: HTML, acessibilidade, CSS e DOM
+6
+Aplicação prática
+Construção da ClínicaViva
+Cada etapa construiu a base da seguinte.
+2
+
+--- SLIDE 3 ---
+Competências desenvolvidas
+Lógica e linguagens
+Pensamento computacional e lógica
+JavaScript: vetores, matrizes e funções
+Orientação a objetos e TypeScript
+Interfaces web
+HTML semântico e acessibilidade
+CSS e construção de interfaces
+JavaScript no navegador: DOM e eventos
+Dados e integração
+Modelagem de dados e SQL
+Banco de dados e Supabase
+Integração de tecnologias
+Da lógica à interface e aos dados: competências que se complementam
+3
+
+--- SLIDE 4 ---
+Da aprendizagem a um problema
+Informações de pacientes, médicos e consultas dispersas ou controladas manualmente tornam a rotina mais difícil de organizar.
+Como no Vizinhança Resolve, partimos de um problema e de um público. Aqui, é a necessidade que motivou a proposta, sem pesquisa de campo própria.
+Foco da organização
+Pacientes
+Consultas
+Médicos
+Quem consideramos
+Pacientes
+Pessoas atendidas pela clínica
+Profissionais da clínica
+Médicos e demais profissionais
+Equipe administrativa
+Quem organiza a rotina e os cadastros
+4
+
+--- SLIDE 5 ---
+Conheça a ClínicaViva
+ClínicaViva
+Sistema web para organizar pacientes, médicos e consultas.
+Aplicação em desenvolvimento
+salluja0432.github.io/jovemtech-canavarro
+Página inicial
+Apresentação da ClínicaViva
+Acesso
+Entrada na aplicação
+Área do paciente
+Interface voltada ao paciente
+Interface administrativa
+Organização de pacientes, médicos e consultas
+5
+
+--- SLIDE 6 ---
+Como construímos
+Front-End
+HTML · CSS · JavaScript
+Estrutura das páginas, interfaces, formulários e validações
+Supabase
+Backend
+Backend do projeto, com políticas RLS para controle de acesso
+Banco de dados
+Modelo relacional
+7 tabelas organizadas com conceitos de SQL
+A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão.
+6
+
+--- SLIDE 7 ---
+Resultados e próximos passos
+O que construímos
+Uma aplicação web desenvolvida
+Interfaces para diferentes perfis
+Estrutura de dados organizada
+Integração com o Supabase (em validação)
+Conhecimentos do Jovem Tech aplicados
+Próximos passos
+Concluir testes de ponta a ponta
+Revisar fluxos e permissões (RLS)
+Aprimorar a experiência de uso
+Validar com usuários e profissionais
+Evoluir com base nos testes
+Estado atual: em desenvolvimento. Testes de integração e permissões ainda em conclusão.
+7
+
+--- SLIDE 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução.
+Jovem Tech · Demo Day 2026
+Squad ClínicaViva
+Artur Canavarro · Hannah Caldas · João Gabriel · Jhonatas Santos
+
+ANOTAÇÕES INTERNAS: 8
+
+--- NOTAS 1 ---
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+1
+
+--- NOTAS 2 ---
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+2
+
+--- NOTAS 3 ---
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+3
+
+--- NOTAS 4 ---
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+4
+
+--- NOTAS 5 ---
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+5
+
+--- NOTAS 6 ---
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+6
+
+--- NOTAS 7 ---
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+7
+
+--- NOTAS 8 ---
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+8
+
+ARQUIVO: DemoDay_ClinicaViva_2026.pdf
+TAMANHO: 264281 bytes
+SHA256: 551ee58e4e443fd0a8d94a33d7e441e5a871645511b6403546043b16821495cc
+[PDF interno: texto não extraído nesta etapa]
+
+ARQUIVO: Roteiro_Oral_ClinicaViva.md
+TAMANHO: 4949 bytes
+SHA256: 6f197ded35931f90ab52efd8c3560257395b6bab0ee8507780a4e0174f0f97ca
+# Roteiro oral — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Duração-alvo:** 5 minutos (cerca de 427 palavras: ~3:20 de fala a ~130 palavras/minuto, mais pausas, trocas de apresentador e tempo para apontar elementos dos slides, totalizando cerca de 4:30–4:45; estimativa, a confirmar com cronômetro no ensaio).
+
+**Como usar:** o texto está em nome da equipe ("nós"). Não há informação sobre a divisão individual das tarefas do projeto, então o roteiro **não atribui atividades** a ninguém. A coluna "Sugestão de quem fala" é só uma divisão de turnos de fala (na ordem em que os nomes aparecem na capa) e pode ser trocada livremente pelo grupo.
+
+Se algo der errado com a internet ou o projetor, o roteiro funciona sem demonstração ao vivo; o PowerPoint e o PDF não dependem de conexão.
+
+---
+
+## Slide 1 — Capa
+**Tempo:** 0:00 – 0:20  
+**Sugestão de quem fala:** Artur
+
+Boa tarde! Somos o squad ClínicaViva: Artur, Hannah, João Gabriel e Jhonatas. Em cinco minutos, vamos contar a nossa jornada no Jovem Tech e como ela nos levou a construir uma aplicação web. Antes do produto, vem o caminho que percorremos.
+
+## Slide 2 — Nossa trajetória no Jovem Tech
+**Tempo:** 0:20 – 1:05  
+**Sugestão de quem fala:** Artur
+
+Nossa jornada passou por cinco módulos. No primeiro, mentalidade tech, design e prototipagem, trabalhamos o Vizinhança Resolve: identificamos um problema comunitário, montamos persona e mapa de empatia e pensamos uma solução digital. Depois, pensamento computacional e fundamentos de programação: lógica, Git e GitHub, vetores, matrizes e funções. Em seguida, programação orientada a objetos e TypeScript, com uma atividade prática do Space Invaders. Então, banco de dados e, por fim, Front-End. A ClínicaViva junta essas peças.
+
+## Slide 3 — Competências desenvolvidas
+**Tempo:** 1:05 – 1:40  
+**Sugestão de quem fala:** Hannah
+
+Dessa trajetória saíram competências que se complementam. Em lógica e linguagens: JavaScript e TypeScript. Em interfaces: HTML semântico, acessibilidade, CSS e DOM. Em dados: modelagem e SQL. O mais importante foi aprender a integrar essas peças, porque uma interface só funciona bem quando conversa com os dados.
+
+## Slide 4 — Da aprendizagem a um problema
+**Tempo:** 1:40 – 2:20  
+**Sugestão de quem fala:** Hannah
+
+Com essa base, quisemos aplicar o que aprendemos a uma necessidade concreta: a organização de uma clínica. Informações de pacientes, médicos e consultas precisam de clareza e de fácil acesso; quando ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. Pensamos em pacientes, profissionais da clínica e equipe administrativa. Essa é a necessidade que motivou a nossa proposta; ela ainda não vem de uma pesquisa de campo.
+
+## Slide 5 — Conheça a ClínicaViva
+**Tempo:** 2:20 – 2:50  
+**Sugestão de quem fala:** João Gabriel
+
+Assim nasceu a ClínicaViva, um sistema web para organizar pacientes, médicos e consultas, com página inicial, área do paciente e interface administrativa. É uma aplicação em desenvolvimento, criada para demonstrar a aplicação prática do que aprendemos. O endereço do site está no slide, para quem quiser explorar depois.
+
+## Slide 6 — Como construímos
+**Tempo:** 2:50 – 3:35  
+**Sugestão de quem fala:** João Gabriel
+
+Como construímos? Estruturamos as páginas com HTML semântico, montamos as interfaces com CSS e usamos JavaScript nos formulários e nas validações. Para os dados, aplicamos o modelo relacional, em um banco com sete tabelas, acessado por meio do Supabase. A aplicação utiliza políticas RLS para controle de acesso, mas os fluxos e as permissões ainda estão em revisão. Cada conteúdo do programa virou uma peça da solução.
+
+## Slide 7 — Resultados e próximos passos
+**Tempo:** 3:35 – 4:15  
+**Sugestão de quem fala:** Jhonatas
+
+O que já temos: uma aplicação web, interfaces para perfis diferentes, uma estrutura de dados organizada e a integração com o Supabase. Mas ela ainda está em desenvolvimento: faltam os testes de integração e a revisão das permissões. Depois, queremos aprimorar a experiência de uso e validar a solução com usuários e profissionais.
+
+## Slide 8 — Encerramento
+**Tempo:** 4:15 – 4:40  
+**Sugestão de quem fala:** Jhonatas
+
+Aprendemos, experimentamos e transformamos conhecimento em uma solução. Obrigado ao Jovem Tech e a todos vocês. Somos o squad ClínicaViva e ficamos à disposição para as perguntas.
+
+---
+
+## Dicas de ensaio
+
+- Cronometrem: o limite de 5 minutos é rigoroso. Se passar de 4:50, cortem a última frase dos slides 3 e 6.
+- Passem a palavra olhando para o próximo integrante (ex.: "Hannah, conta como isso virou competência.").
+- Não leiam os slides: eles têm pouco texto de propósito.
+- Se perguntarem de demonstração ao vivo, o endereço está no slide 5. Evitem prometer funcionalidades que não estejam no slide 7.
+
+
+ARQUIVO: Perguntas_Banca_ClinicaViva.md
+TAMANHO: 6017 bytes
+SHA256: 07d0c416b02310553a641cdce13ad39c0c264f78d7fb465691c27b0c35d8f1e5
+# Perguntas prováveis da banca — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Regra de ouro:** respondam em nome da equipe, com respostas curtas (20–30 segundos) e honestas. Se não souberem ou não tiverem certeza, digam: *"Isso ainda precisamos confirmar"* ou *"Essa etapa ainda está em desenvolvimento"*. Isso é melhor do que arriscar um detalhe errado.
+
+Itens **[confirmem]** dependem de informações dos integrantes que não estão documentadas. Preencham com a experiência real do grupo, ou deixem como está.
+
+---
+
+## 1. Qual problema a ClínicaViva busca resolver?
+A organização de informações de pacientes, médicos e consultas. Quando elas ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. A proposta é organizar isso em uma aplicação web. É a necessidade que motivou a proposta; não fizemos pesquisa de campo para a ClínicaViva.
+
+## 2. Quem é o público-alvo?
+Pacientes, profissionais da clínica e equipe administrativa. É o público que consideramos; não temos estatísticas nem usuários reais.
+
+## 3. Por que escolheram esse problema?
+**[confirmem]** o motivo real dentro do grupo. Uma resposta segura: o cenário reúne o que estudamos no programa (dados relacionados, formulários, interfaces e controle de acesso).
+
+## 4. O que a ClínicaViva já tem construído?
+Uma interface web com página inicial, área do paciente e interface administrativa, organização de informações de pacientes, médicos e consultas, banco relacional com sete tabelas e integração com o Supabase. Está em desenvolvimento.
+
+## 5. Como está organizado o banco de dados?
+É um banco relacional com sete tabelas, resultado das atividades de modelagem do programa (entidades, atributos, relacionamentos, chaves e SQL). **[confirmem]** os nomes e funções das tabelas antes de citá-los; não estão confirmados neste material. Se perguntarem algo que não lembrem, digam que podem mostrar o modelo depois.
+
+## 6. Como o Front-End se integra ao Supabase?
+O Front-End (HTML, CSS e JavaScript) conversa com o Supabase, que fornece o backend e o banco de dados. O fluxo é Front-End → Supabase → banco relacional. **[confirmem]** detalhes técnicos de implementação antes de entrar neles. Importante: não dizemos que esse fluxo está totalmente validado; os testes de integração estão pendentes.
+
+## 7. O que é RLS e como vocês usam?
+RLS (Row Level Security) são políticas de segurança no banco que controlam quais linhas cada usuário pode acessar. A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão. Ter as políticas não significa que todos os cenários de acesso foram testados.
+
+## 8. A ClínicaViva é segura?
+Não afirmamos isso. Usamos políticas RLS, mas ainda precisamos concluir os testes e revisar as permissões. Segurança precisa ser validada continuamente.
+
+## 9. O que foi efetivamente testado?
+Ainda faltam os testes de integração e a revisão de permissões. **[confirmem]** quais verificações o grupo realmente fez (por exemplo, testes manuais das telas) e só citem essas. O formulário de cadastro tem validações locais em JavaScript e foi concebido como demonstração local; não afirmamos que os dados são enviados ou armazenados, nem que o e-mail é verificado, a menos que o grupo confirme que isso está implementado.
+
+## 10. Os dados usados são reais?
+Não. Os dados de demonstração são fictícios/de teste; não há pacientes reais. **[confirmem]** a origem dos dados de teste usados.
+
+## 11. Está pronta para uso em uma clínica?
+Não. É uma aplicação em desenvolvimento, criada como aplicação prática do aprendizado; nunca foi usada por uma clínica real nem validada por profissionais de saúde.
+
+## 12. Quais são as próximas etapas?
+Concluir testes de ponta a ponta, revisar fluxos e permissões, aprimorar a experiência de uso, validar com usuários e profissionais e evoluir a aplicação com base nos testes.
+
+## 13. Como pretendem validar a solução?
+Depois dos testes técnicos, apresentando a solução a usuários e profissionais para colher feedback. Hoje essa validação ainda não existe.
+
+## 14. O que vocês aprenderam na jornada Jovem Tech?
+Cinco módulos: (1) mentalidade tech, design e prototipagem, com o Vizinhança Resolve; (2) pensamento computacional e fundamentos de programação (lógica, Git e GitHub, vetores, matrizes, funções); (3) orientação a objetos e TypeScript; (4) banco de dados; (5) Front-End (HTML, acessibilidade, CSS, formulários, JavaScript e DOM). A ClínicaViva junta essas peças.
+
+## 15. O que foi o Vizinhança Resolve?
+Uma atividade do Módulo 1: identificamos um problema comunitário (como buracos e esgoto), construímos persona e mapa de empatia e propusemos uma solução digital para registrar ocorrências. Houve uma coleta inicial de opiniões (12 respostas, média 5/5), que é uma validação inicial limitada, sem representatividade ou prova de eficácia. Só citem isso se perguntarem.
+
+## 16. Como foi a divisão de tarefas?
+**[confirmem]**. A divisão de falas na apresentação é só uma sugestão; o material não registra quem fez cada parte do projeto. Respondam com a divisão real do grupo.
+
+## 17. Quais foram as dificuldades técnicas?
+**[confirmem]** com a experiência real do grupo. Não inventem episódios. Se preferirem uma resposta segura: integrar as várias peças (interface, dados e controle de acesso) e concluir os testes de integração e permissões.
+
+## 18. Por que usaram o Supabase?
+**[confirmem]** o motivo real. O que é seguro dizer: ele foi parte do conteúdo de banco de dados do programa e oferece backend e banco relacional para a aplicação. Não afirmem outros motivos sem confirmação.
+
+## 19. Qual foi a contribuição do programa para a equipe?
+Deu a base para sair da ideia e do protótipo até uma aplicação: problema e público, lógica, banco de dados e interface. **[confirmem]** se querem acrescentar impressões pessoais.
+
+
+ARQUIVO: Fontes_e_Evidencias.md
+TAMANHO: 5249 bytes
+SHA256: 32d67541b8227958412bcd207674858d1b60c1b0fc394c62f5f04994c1ce913b
+# Fontes, evidências e limitações — ClínicaViva · Demo Day Jovem Tech 2026
+
+## Como este documento foi feito
+Todo o conteúdo veio de **dois briefings de texto** enviados nesta conversa. **Nenhum arquivo primário foi acessado:** não foram consultados repositórios, código, PDFs das aulas, banco de dados, o site publicado, o pitch ou o mapa de empatia do Vizinhança Resolve, nem o histórico de desenvolvimento. Por isso, **não houve auditoria** de nenhum desses materiais.
+
+## A. Confirmado por materiais ou código
+**Nenhum item.** Nenhuma fonte primária foi acessada nesta sessão.
+
+## B. Informado no briefing (não verificado de forma independente)
+- **Evento:** Demo Day Jovem Tech, 14/12/2026, 14h, Caju Hub; segunda equipe; 5 min + 3 min de perguntas; cinco critérios (máx. 25).
+- **Equipe:** Artur Canavarro, Hannah Caldas, João Gabriel e Jhonatas Santos (grafia conforme o briefing).
+- **Módulo 1:** Mentalidade Tech, Design e Prototipagem. Os materiais das aulas não foram recuperados; há dois documentos de atividades (Vizinhança Resolve Pitch e Persona/Mapa de Empatia). O pitch informa 12 respostas e média 5/5, validação inicial limitada. Persona: Cláudio, lojista, 37 anos, bairro Lamarão, Aracaju. Não afirmamos que os PDFs do módulo foram consultados.
+- **Módulo 2:** decomposição e pseudocódigo; variáveis, tipos, operadores, entrada/saída; Git e GitHub; vetores, matrizes e funções; strings, pesquisa, casos de teste e depuração.
+- **Módulo 3:** orientação a objetos, TypeScript, organização de código, atividade prática do Space Invaders.
+- **Módulo 4:** modelagem conceitual e lógica, entidades, relacionamentos, chaves, normalização, SQL, banco de dados e Supabase.
+- **Módulo 5:** HTML semântico, acessibilidade, CSS, formulários, JavaScript e DOM.
+- **ClínicaViva:** aplicação de gestão de clínica em desenvolvimento; Front-End (HTML, CSS, JavaScript), Supabase, banco relacional com sete tabelas, área do paciente, interface administrativa, políticas RLS; fluxo Front-End → Supabase → banco.
+- **Site:** https://salluja0432.github.io/jovemtech-canavarro/ (usado só como endereço informativo).
+
+## C. Não verificado ou não informado
+- Nomes e funções das sete tabelas.
+- Motivos reais da escolha do Supabase e do problema.
+- Divisão efetiva das tarefas e dificuldades pessoais dos integrantes.
+- Origem dos dados de teste (tratados como fictícios).
+- A restrição UNIQUE (médico, data, horário) citada no histórico: não confirmada no material disponível; **não foi incluída**.
+- A "Trilha Básica concluída", citada no primeiro briefing, não consta da descrição de módulos do segundo; **saiu dos slides** para evitar inconsistência. A equipe pode reincluí-la se confirmar.
+- Estado atual do site publicado e de suas funcionalidades.
+
+## D. Implementado, mas não integralmente testado
+- Interfaces (paciente e administrativa) e organização das informações.
+- Integração com o Supabase e uso de políticas RLS.
+- Formulário de cadastro com validações locais em JavaScript, tratado como demonstração local; não se afirma envio, armazenamento nem verificação de e-mail.
+- Ter políticas RLS não significa que permissões e cenários foram aprovados.
+
+## E. Limitações e pendências
+- Testes de integração e de ponta a ponta pendentes; revisão de fluxos e permissões pendente.
+- Sem validação com usuários ou profissionais de saúde; sem pesquisa de campo, estatísticas ou depoimentos para a ClínicaViva.
+- A apresentação **não afirma:** uso por clínica real, pacientes reais, prontidão para produção, segurança garantida ou fluxos validados.
+
+## Alterações desta revisão
+- **Slide 6:** frase substituída por "A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão", sincronizada com notas, roteiro, perguntas e este registro. Também retirada a menção a "autenticação" e à "separação de acessos" como fato.
+- **Slide 2:** reordenado pelos cinco módulos (1 a 5) mais a aplicação prática.
+- **Slides 3, 4, 5, 7:** ajustes de termos (POO/TypeScript, Vizinhança Resolve, "Acesso", integração "em validação").
+- **Roteiro:** reduzido de ~625 para ~427 palavras.
+- **Estrutura:** o briefing atual lista oito slides com ordem um pouco diferente da versão entregue (ex.: "Interface e experiência de uso"). Foi mantida a estrutura efetivamente entregue, com mudanças mínimas, pois não há capturas de tela reais.
+
+## Verificações técnicas (separadas)
+1. **Validação estrutural do arquivo:** executada com o validador do pacote (passou).
+2. **Inspeção da renderização:** os 8 slides foram renderizados via LibreOffice e conferidos visualmente (cortes, sobreposições, contraste, legibilidade do endereço no slide 5). O PDF vem dessa mesma renderização.
+3. **Abertura no Microsoft PowerPoint:** **não foi feita.** Abram o arquivo no PowerPoint e revisem antes do evento.
+- Proporção 16:9 (13,33" × 7,5"), 8 slides, notas do apresentador em todos, sem imagens externas, animações ou dependência de internet.
+- Estimativa de tempo: ~427 palavras ≈ 3:20 de fala + pausas ≈ 4:30–4:45. Confirmar com cronômetro.
+
+
+===========================================================================
+ARQUIVO: Fontes_e_Evidencias.md
+===========================================================================
+# Fontes, evidências e limitações — ClínicaViva · Demo Day Jovem Tech 2026
+
+## Como este documento foi feito
+Todo o conteúdo veio de **dois briefings de texto** enviados nesta conversa. **Nenhum arquivo primário foi acessado:** não foram consultados repositórios, código, PDFs das aulas, banco de dados, o site publicado, o pitch ou o mapa de empatia do Vizinhança Resolve, nem o histórico de desenvolvimento. Por isso, **não houve auditoria** de nenhum desses materiais.
+
+## A. Confirmado por materiais ou código
+**Nenhum item.** Nenhuma fonte primária foi acessada nesta sessão.
+
+## B. Informado no briefing (não verificado de forma independente)
+- **Evento:** Demo Day Jovem Tech, 14/12/2026, 14h, Caju Hub; segunda equipe; 5 min + 3 min de perguntas; cinco critérios (máx. 25).
+- **Equipe:** Artur Canavarro, Hannah Caldas, João Gabriel e Jhonatas Santos (grafia conforme o briefing).
+- **Módulo 1:** Mentalidade Tech, Design e Prototipagem. Os materiais das aulas não foram recuperados; há dois documentos de atividades (Vizinhança Resolve Pitch e Persona/Mapa de Empatia). O pitch informa 12 respostas e média 5/5, validação inicial limitada. Persona: Cláudio, lojista, 37 anos, bairro Lamarão, Aracaju. Não afirmamos que os PDFs do módulo foram consultados.
+- **Módulo 2:** decomposição e pseudocódigo; variáveis, tipos, operadores, entrada/saída; Git e GitHub; vetores, matrizes e funções; strings, pesquisa, casos de teste e depuração.
+- **Módulo 3:** orientação a objetos, TypeScript, organização de código, atividade prática do Space Invaders.
+- **Módulo 4:** modelagem conceitual e lógica, entidades, relacionamentos, chaves, normalização, SQL, banco de dados e Supabase.
+- **Módulo 5:** HTML semântico, acessibilidade, CSS, formulários, JavaScript e DOM.
+- **ClínicaViva:** aplicação de gestão de clínica em desenvolvimento; Front-End (HTML, CSS, JavaScript), Supabase, banco relacional com sete tabelas, área do paciente, interface administrativa, políticas RLS; fluxo Front-End → Supabase → banco.
+- **Site:** https://salluja0432.github.io/jovemtech-canavarro/ (usado só como endereço informativo).
+
+## C. Não verificado ou não informado
+- Nomes e funções das sete tabelas.
+- Motivos reais da escolha do Supabase e do problema.
+- Divisão efetiva das tarefas e dificuldades pessoais dos integrantes.
+- Origem dos dados de teste (tratados como fictícios).
+- A restrição UNIQUE (médico, data, horário) citada no histórico: não confirmada no material disponível; **não foi incluída**.
+- A "Trilha Básica concluída", citada no primeiro briefing, não consta da descrição de módulos do segundo; **saiu dos slides** para evitar inconsistência. A equipe pode reincluí-la se confirmar.
+- Estado atual do site publicado e de suas funcionalidades.
+
+## D. Implementado, mas não integralmente testado
+- Interfaces (paciente e administrativa) e organização das informações.
+- Integração com o Supabase e uso de políticas RLS.
+- Formulário de cadastro com validações locais em JavaScript, tratado como demonstração local; não se afirma envio, armazenamento nem verificação de e-mail.
+- Ter políticas RLS não significa que permissões e cenários foram aprovados.
+
+## E. Limitações e pendências
+- Testes de integração e de ponta a ponta pendentes; revisão de fluxos e permissões pendente.
+- Sem validação com usuários ou profissionais de saúde; sem pesquisa de campo, estatísticas ou depoimentos para a ClínicaViva.
+- A apresentação **não afirma:** uso por clínica real, pacientes reais, prontidão para produção, segurança garantida ou fluxos validados.
+
+## Alterações desta revisão
+- **Slide 6:** frase substituída por "A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão", sincronizada com notas, roteiro, perguntas e este registro. Também retirada a menção a "autenticação" e à "separação de acessos" como fato.
+- **Slide 2:** reordenado pelos cinco módulos (1 a 5) mais a aplicação prática.
+- **Slides 3, 4, 5, 7:** ajustes de termos (POO/TypeScript, Vizinhança Resolve, "Acesso", integração "em validação").
+- **Roteiro:** reduzido de ~625 para ~427 palavras.
+- **Estrutura:** o briefing atual lista oito slides com ordem um pouco diferente da versão entregue (ex.: "Interface e experiência de uso"). Foi mantida a estrutura efetivamente entregue, com mudanças mínimas, pois não há capturas de tela reais.
+
+## Verificações técnicas (separadas)
+1. **Validação estrutural do arquivo:** executada com o validador do pacote (passou).
+2. **Inspeção da renderização:** os 8 slides foram renderizados via LibreOffice e conferidos visualmente (cortes, sobreposições, contraste, legibilidade do endereço no slide 5). O PDF vem dessa mesma renderização.
+3. **Abertura no Microsoft PowerPoint:** **não foi feita.** Abram o arquivo no PowerPoint e revisem antes do evento.
+- Proporção 16:9 (13,33" × 7,5"), 8 slides, notas do apresentador em todos, sem imagens externas, animações ou dependência de internet.
+- Estimativa de tempo: ~427 palavras ≈ 3:20 de fala + pausas ≈ 4:30–4:45. Confirmar com cronômetro.
+
+
+===========================================================================
+ARQUIVO: Perguntas_Banca_ClinicaViva.md
+===========================================================================
+# Perguntas prováveis da banca — ClínicaViva · Demo Day Jovem Tech 2026
+
+**Regra de ouro:** respondam em nome da equipe, com respostas curtas (20–30 segundos) e honestas. Se não souberem ou não tiverem certeza, digam: *"Isso ainda precisamos confirmar"* ou *"Essa etapa ainda está em desenvolvimento"*. Isso é melhor do que arriscar um detalhe errado.
+
+Itens **[confirmem]** dependem de informações dos integrantes que não estão documentadas. Preencham com a experiência real do grupo, ou deixem como está.
+
+---
+
+## 1. Qual problema a ClínicaViva busca resolver?
+A organização de informações de pacientes, médicos e consultas. Quando elas ficam dispersas ou são controladas manualmente, a rotina fica mais difícil. A proposta é organizar isso em uma aplicação web. É a necessidade que motivou a proposta; não fizemos pesquisa de campo para a ClínicaViva.
+
+## 2. Quem é o público-alvo?
+Pacientes, profissionais da clínica e equipe administrativa. É o público que consideramos; não temos estatísticas nem usuários reais.
+
+## 3. Por que escolheram esse problema?
+**[confirmem]** o motivo real dentro do grupo. Uma resposta segura: o cenário reúne o que estudamos no programa (dados relacionados, formulários, interfaces e controle de acesso).
+
+## 4. O que a ClínicaViva já tem construído?
+Uma interface web com página inicial, área do paciente e interface administrativa, organização de informações de pacientes, médicos e consultas, banco relacional com sete tabelas e integração com o Supabase. Está em desenvolvimento.
+
+## 5. Como está organizado o banco de dados?
+É um banco relacional com sete tabelas, resultado das atividades de modelagem do programa (entidades, atributos, relacionamentos, chaves e SQL). **[confirmem]** os nomes e funções das tabelas antes de citá-los; não estão confirmados neste material. Se perguntarem algo que não lembrem, digam que podem mostrar o modelo depois.
+
+## 6. Como o Front-End se integra ao Supabase?
+O Front-End (HTML, CSS e JavaScript) conversa com o Supabase, que fornece o backend e o banco de dados. O fluxo é Front-End → Supabase → banco relacional. **[confirmem]** detalhes técnicos de implementação antes de entrar neles. Importante: não dizemos que esse fluxo está totalmente validado; os testes de integração estão pendentes.
+
+## 7. O que é RLS e como vocês usam?
+RLS (Row Level Security) são políticas de segurança no banco que controlam quais linhas cada usuário pode acessar. A aplicação utiliza políticas RLS para controle de acesso; os fluxos e as permissões ainda estão em revisão. Ter as políticas não significa que todos os cenários de acesso foram testados.
+
+## 8. A ClínicaViva é segura?
+Não afirmamos isso. Usamos políticas RLS, mas ainda precisamos concluir os testes e revisar as permissões. Segurança precisa ser validada continuamente.
+
+## 9. O que foi efetivamente testado?
+Ainda faltam os testes de integração e a revisão de permissões. **[confirmem]** quais verificações o grupo realmente fez (por exemplo, testes manuais das telas) e só citem essas. O formulário de cadastro tem validações locais em JavaScript e foi concebido como demonstração local; não afirmamos que os dados são enviados ou armazenados, nem que o e-mail é verificado, a menos que o grupo confirme que isso está implementado.
+
+## 10. Os dados usados são reais?
+Não. Os dados de demonstração são fictícios/de teste; não há pacientes reais. **[confirmem]** a origem dos dados de teste usados.
+
+## 11. Está pronta para uso em uma clínica?
+Não. É uma aplicação em desenvolvimento, criada como aplicação prática do aprendizado; nunca foi usada por uma clínica real nem validada por profissionais de saúde.
+
+## 12. Quais são as próximas etapas?
+Concluir testes de ponta a ponta, revisar fluxos e permissões, aprimorar a experiência de uso, validar com usuários e profissionais e evoluir a aplicação com base nos testes.
+
+## 13. Como pretendem validar a solução?
+Depois dos testes técnicos, apresentando a solução a usuários e profissionais para colher feedback. Hoje essa validação ainda não existe.
+
+## 14. O que vocês aprenderam na jornada Jovem Tech?
+Cinco módulos: (1) mentalidade tech, design e prototipagem, com o Vizinhança Resolve; (2) pensamento computacional e fundamentos de programação (lógica, Git e GitHub, vetores, matrizes, funções); (3) orientação a objetos e TypeScript; (4) banco de dados; (5) Front-End (HTML, acessibilidade, CSS, formulários, JavaScript e DOM). A ClínicaViva junta essas peças.
+
+## 15. O que foi o Vizinhança Resolve?
+Uma atividade do Módulo 1: identificamos um problema comunitário (como buracos e esgoto), construímos persona e mapa de empatia e propusemos uma solução digital para registrar ocorrências. Houve uma coleta inicial de opiniões (12 respostas, média 5/5), que é uma validação inicial limitada, sem representatividade ou prova de eficácia. Só citem isso se perguntarem.
+
+## 16. Como foi a divisão de tarefas?
+**[confirmem]**. A divisão de falas na apresentação é só uma sugestão; o material não registra quem fez cada parte do projeto. Respondam com a divisão real do grupo.
+
+## 17. Quais foram as dificuldades técnicas?
+**[confirmem]** com a experiência real do grupo. Não inventem episódios. Se preferirem uma resposta segura: integrar as várias peças (interface, dados e controle de acesso) e concluir os testes de integração e permissões.
+
+## 18. Por que usaram o Supabase?
+**[confirmem]** o motivo real. O que é seguro dizer: ele foi parte do conteúdo de banco de dados do programa e oferece backend e banco relacional para a aplicação. Não afirmem outros motivos sem confirmação.
+
+## 19. Qual foi a contribuição do programa para a equipe?
+Deu a base para sair da ideia e do protótipo até uma aplicação: problema e público, lógica, banco de dados e interface. **[confirmem]** se querem acrescentar impressões pessoais.
+
+
+
+4. RESUMO DO INVENTÁRIO
+Caminhos informados: 11
+Arquivos encontrados: 11
+Arquivos ausentes: 0
+
+5. LIMITAÇÕES
+- Extração textual não substitui inspeção visual dos slides.
+- Texto extraído não comprova que um recurso funciona.
+- Anotações ausentes podem significar que não foram criadas.
+- PDF pode não permitir extração se for imagem digitalizada.
+- Este script não acessa site, GitHub ou Supabase.
+- Nenhum arquivo de origem foi modificado.
